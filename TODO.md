@@ -2,7 +2,7 @@
 
 ## Akesi and croc
 
-- [ ] Integrate Akesi and verify sending and receiving with both Akesi and stock croc clients.
+- [x] Integrate Akesi and verify sending and receiving with both Akesi and stock croc clients.
 
 ## Transfer interoperability
 
