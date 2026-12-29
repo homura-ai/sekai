@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Send and receive files with sekai."""
+
+import argparse
+import os
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    backends = parser.add_subparsers(required=True)
+    akesi = backends.add_parser("akesi", help="transfer with Akesi or stock croc")
+    akesi.add_argument("--relay", help="use a specific relay (host:port)")
+    actions = akesi.add_subparsers(dest="action", required=True)
+
+    send = actions.add_parser("send", help="send files or folders")
+    send.add_argument("--croc", action="store_true", help="generate a stock croc code only")
+    send.add_argument("--no-local", action="store_true", help="disable local discovery")
+    send.add_argument("paths", nargs="+")
+
+    receive = actions.add_parser("receive", help="enter an Akesi or croc code when prompted")
+    receive.add_argument("--out", help="destination directory")
+    receive.add_argument("--yes", action="store_true", help="accept all prompts automatically")
+    args = parser.parse_args()
+
+    command = ["akesi", "--ignore-stdin"]
+    if args.relay:
+        command.extend(["--relay", args.relay])
+    if args.action == "send":
+        command.append("send")
+        if args.croc:
+            command.append("--croc")
+        if args.no_local:
+            command.append("--no-local")
+        command.append("--")
+        command.extend(args.paths)
+    else:
+        if args.out:
+            command.extend(["--out", args.out])
+        if args.yes:
+            command.append("--yes")
+
+    try:
+        os.execvp("akesi", command)
+    except OSError as error:
+        parser.exit(1, f"Cannot run akesi: {error}. Install Akesi on PATH.\n")
+
+
+if __name__ == "__main__":
+    main()
