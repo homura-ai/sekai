@@ -796,3 +796,24 @@ Matrix-nio remembers that exception for those devices across rooms and
 future commands. Use a fresh session to start with fresh trust decisions.
 In plain rooms the homeserver can read the file. Run only one command at
 a time with this session since each sync advances the device's position.
+
+## Dropbox
+
+Install the official Python client with `python -m pip install dropbox`.
+Set `DROPBOX_ACCESS_TOKEN` in the environment to a Dropbox app access token
+with `files.content.write` for uploads and `files.content.read` for downloads.
+Use a destination path within the app's access, including the filename.
+
+```sh
+first=$(./sekai dropbox send notes.txt /notes.txt)
+./sekai dropbox send edited.txt /notes.txt --update "$first"
+./sekai dropbox receive "$first" --out original.txt
+```
+
+Each upload prints its revision ID. By default, uploads create a new file.
+Use `--update` with the current revision to avoid overwriting someone else's
+edits. Downloads create a new local file and require the selected revision
+to still be available in Dropbox's version history.
+
+Run `python tests/dropbox_transfer_test.py` to exercise the official client
+against a local Dropbox API fixture without an account.
