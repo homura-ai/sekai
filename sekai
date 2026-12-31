@@ -250,6 +250,14 @@ def main():
     resume.add_argument("url", help="existing upload URL")
     resume.add_argument("path", help="same unchanged local file")
 
+    microbin = backends.add_parser("microbin", help="share text and attachments by link")
+    actions = microbin.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="create a public paste and print its link")
+    send.add_argument("--server", required=True, help="MicroBin base URL")
+    send.add_argument("--text", help="paste text")
+    send.add_argument("paths", nargs="*", help="files to attach")
+    actions.add_parser("open", help="open a paste in your browser").add_argument("link")
+
     psi = backends.add_parser("psitransfer", help="share a group of files by link")
     actions = psi.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="upload files and print one share link")
@@ -273,6 +281,9 @@ def main():
     if args.backend == "tus":
         from tus_transfer import run
         return run(args, tus)
+    if args.backend == "microbin":
+        from microbin_transfer import run
+        return run(args, microbin)
     if args.backend == "psitransfer":
         from psitransfer_transfer import run
         return run(args, psi)

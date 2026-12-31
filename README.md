@@ -614,3 +614,21 @@ interruption, use that URL with `resume` and the same unchanged file.
 Sekai checks the upload length, seeks to the server’s offset and confirms
 the final offset with HEAD. Those checks cannot detect a different file
 of the same length. Start a new upload with `send` if the file changed.
+
+## MicroBin
+
+Install `python3 -m pip install requests requests-toolbelt` to send to a
+[MicroBin 2.2.0](https://github.com/szabodanika/microbin/releases/tag/v2.2.0)
+server that accepts anonymous uploads.
+
+```sh
+./sekai microbin send --server https://bin.example.org --text "Meet at noon"
+./sekai microbin send --server https://bin.example.org --text "Trip photos" lake.jpg hill.jpg
+./sekai microbin send --server https://bin.example.org notes.txt
+./sekai microbin open https://bin.example.org/upload/whale-camel-lion
+```
+
+Send prints one **public, unencrypted** paste link using the server’s
+default expiry. Use distinct filenames even after spaces and other unsafe
+characters become underscores. Open launches the link in your default
+browser to read the text and download attachments.
