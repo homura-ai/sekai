@@ -27,3 +27,26 @@ if ./sekai piping receive "$base/c" --out "$tmp/received"; then exit 1; fi
 cmp "$tmp/source" "$tmp/received"
 if ./sekai piping receive "$base/bad?n=0" --out "$tmp/failed"; then exit 1; fi
 test ! -e "$tmp/failed"
+
+# A different writer claims the destination while sekai waits for data.
+python3 - "$tmp/race" <<'PY'
+from pathlib import Path
+import socket
+import subprocess
+import sys
+
+out = Path(sys.argv[1])
+with socket.socket() as server:
+    server.bind(("127.0.0.1", 0))
+    server.listen()
+    server.settimeout(5)
+    url = f"http://127.0.0.1:{server.getsockname()[1]}/race"
+    with subprocess.Popen(["timeout", "10", "./sekai", "piping", "receive", url,
+                           "--out", out]) as receiver:
+        with server.accept()[0] as peer:
+            peer.recv(4096)
+            out.touch(exist_ok=False)
+            peer.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\ndata")
+        assert receiver.wait() == 1
+        assert out.read_bytes() == b""
+PY

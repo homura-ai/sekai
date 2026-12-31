@@ -5,6 +5,7 @@ from http.client import HTTPConnection, HTTPSConnection, HTTPException
 import os
 from pathlib import Path
 import shutil
+from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 
@@ -30,18 +31,19 @@ def send(connection, target, path):
 
 
 def receive(connection, target, path):
-    output = path.open("xb")
-    try:
-        with output:
+    if os.path.lexists(path):
+        raise FileExistsError(f"destination already exists: {path}")
+    with TemporaryDirectory(dir=path.parent) as directory:
+        pending = Path(directory) / "download"
+        with pending.open("xb") as output:
             connection.request("GET", target)
             with response(connection) as reply:
                 length = reply.length
                 shutil.copyfileobj(reply, output)
                 if length is not None and output.tell() != length:
                     raise ValueError("incomplete download")
-    except BaseException:
-        path.unlink()
-        raise
+        # Publish without overwriting a file created during the transfer.
+        os.link(pending, path)
 
 
 def run(args, parser):
