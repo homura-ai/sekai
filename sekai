@@ -267,6 +267,17 @@ def main():
     receive.add_argument("revision", help="revision ID printed by send")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    onedrive = backends.add_parser("onedrive", help="transfer files with Microsoft OneDrive")
+    actions = onedrive.add_subparsers(dest="action", required=True)
+    for action, help_text in (("send", "start an upload in the drive root"),
+                              ("resume", "continue an interrupted upload")):
+        upload = actions.add_parser(action, help=help_text)
+        upload.add_argument("path", help="local file")
+        upload.add_argument("--session", required=True, help="private upload session file")
+    receive = actions.add_parser("receive", help="download a completed file by item ID")
+    receive.add_argument("file_id")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     drive = backends.add_parser("drive", help="transfer files with Google Drive")
     actions = drive.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="create a file and print its Drive ID")
@@ -417,6 +428,9 @@ def main():
         from dropbox_transfer import run
         return run(args, dropbox)
 
+    if args.backend == "onedrive":
+        from onedrive_transfer import run
+        return run(args, onedrive)
     if args.backend == "drive":
         from drive_transfer import run
         return run(args, drive)
