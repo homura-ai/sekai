@@ -30,6 +30,17 @@ def main():
     receive = actions.add_parser("receive", help="listen for incoming transfers")
     receive.add_argument("--out", default=".", help="destination directory")
     receive.add_argument("--yes", action="store_true", help="accept all transfers automatically")
+
+    taildrop = backends.add_parser("taildrop", help="transfer between your Tailscale devices")
+    taildrop.add_argument("--socket", help="use a specific tailscaled socket")
+    actions = taildrop.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list Taildrop targets")
+    send = actions.add_parser("send", help="send files")
+    send.add_argument("--to", required=True, help="device name or Tailscale IP")
+    send.add_argument("paths", nargs="+")
+    receive = actions.add_parser("receive", help="move inbox files into a directory")
+    receive.add_argument("--out", default=".", help="existing destination directory")
+    receive.add_argument("--wait", action="store_true", help="wait if the inbox is empty")
     args = parser.parse_args()
 
     if args.backend == "localsend":
@@ -42,6 +53,25 @@ def main():
             command.extend(["receive", f"--dest={args.out}"])
             if args.yes:
                 command.append("--yes")
+    elif args.backend == "taildrop":
+        command = ["tailscale"]
+        if args.socket:
+            command.append(f"--socket={args.socket}")
+        if args.action == "discover":
+            command.extend(["file", "cp", "--targets"])
+        elif args.action == "send":
+            target = args.to
+            if ":" in target and not target.startswith("["):
+                target = f"[{target}]"
+            command.extend(["file", "cp", "--", *args.paths, f"{target}:"])
+        else:
+            # Tailscale treats /dev/null as a request to wipe the inbox.
+            if not os.path.isdir(args.out):
+                receive.error("--out must be an existing directory")
+            command.extend(["file", "get"])
+            if args.wait:
+                command.append("--wait")
+            command.extend(["--", args.out])
     else:
         command = akesi_command(args)
 
