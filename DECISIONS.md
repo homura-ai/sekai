@@ -7,3 +7,4 @@
 - [ShareDrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:883e9cef-bdc2-43f2-a11c-f571c6828ed2) runs the Classic web client in temporary Chromium sessions. Change `--room` to use a different trusted deployment.
 - [Portal](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:68859cf0-48b8-4078-b248-96fd75b4973f) prints the code in raw mode and prompts before overwriting. Remove `--tui-style=raw` and `--yes=false` to inherit Portal’s settings.
 - [OpenDrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:5edf232b-f28f-4a99-bbf3-7c0af074f187) requires `receive --yes` because the listener accepts every upload. Press Ctrl+C to stop accepting files.
+- [PairDrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:36c6032e-9325-4ef1-95a8-eaaafa6ae7e4) uses the invitation URL and peer ID to target a temporary room without joining the IP room. Change `--room` to switch sites or rooms and rediscover the peer ID.

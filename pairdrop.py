@@ -34,9 +34,9 @@ def run(args, parser):
                 if args.action == "receive":
                     receive(page, args)
                 elif args.action == "discover":
-                    wait(page, "members().length", timeout=30000)
+                    wait(page, "joined.every(id => members().some(p => p[0] === id))", timeout=30000)
                     for peer_id, name in page.evaluate("members()"):
-                        print(peer_id, name)
+                        print(peer_id, repr(name))
                 else:
                     send(page, args)
             finally:
@@ -60,16 +60,23 @@ def join(page, url):
         addEventListener('peers', e => {
             if (e.detail.roomType === "public-id") window.joined = e.detail.peers.map(p => p.id);
         });
+        addEventListener('peer-left', e => {
+            if (window.joined) window.joined = joined.filter(id => id !== e.detail.peerId);
+        });
         window.members = () => Array.from(document.querySelectorAll('x-peer.type-public-id'),
             el => [el.id, el.querySelector('.name').textContent]);
         addEventListener('peer-disconnected', e => {
-            if (e.detail === window.target) window.failure = 'Peer disconnected';
+            if (e.detail === window.target && !window.inbox && !window.sent) window.failure = 'Peer disconnected';
         });
         addEventListener('files-transfer-request', e => {
             e.stopImmediatePropagation();
-            if (window.target) return;
+            if (window.target || !members().some(p => p[0] === e.detail.peerId)) return;
             window.target = e.detail.peerId;
             window.offer = e.detail.request.header.map(({name, size}) => [name, size]);
+        });
+        addEventListener('set-progress', ({detail}) => {
+            if (detail.peerId === window.target && detail.status === 'wait' && detail.progress === 1)
+                window.failure = window.offer ? 'Invalid transfer' : 'Transfer declined';
         });
         addEventListener('files-received', e => {
             e.stopImmediatePropagation();
@@ -90,19 +97,22 @@ def wait(page, condition, timeout=0):
 
 
 def send(page, args):
-    page.wait_for_function("name => window.failure || members().some(p => p.includes(name))", arg=args.to)
-    matches = [key for key, name in page.evaluate("members()") if args.to in (key, name)]
-    if len(matches) != 1:
-        raise SystemExit("Expected one matching PairDrop peer. Run discover and use its ID.")
-    page.evaluate("""id => {
-        window.target = id;
-        Events.on('files-sent', () => window.sent = true);
-        Events.on('set-progress', ({detail}) => {
-            if (detail.peerId === id && detail.status === 'wait' && detail.progress === 1)
-                window.failure = 'Transfer declined';
-        });
-    }""", matches[0])
-    page.locator(f'x-peer[id="{matches[0]}"] input[type=file]').set_input_files(args.paths)
+    if args.to not in page.evaluate("joined"):
+        raise SystemExit("Unknown PairDrop peer. Run discover and use its ID.")
+    page.evaluate("id => window.target = id", args.to)
+    wait(page, "members().some(p => p[0] === target)", timeout=30000)
+    # The global files-sent event has no peer ID. Observe the selected
+    # connection's acknowledgement of the last file in the batch.
+    page.evaluate("""() => {
+        const peer = pairDrop.peers.peers[target];
+        const complete = peer._onFileTransferCompleted.bind(peer);
+        peer._onFileTransferCompleted = () => {
+            if (!peer._chunker) return;
+            complete();
+            if (!peer._busy) window.sent = true;
+        };
+    }""")
+    page.locator(f'x-peer[id="{args.to}"] input[type=file]').set_input_files(args.paths)
     wait(page, "window.sent")
 
 
@@ -138,4 +148,4 @@ def receive(page, args):
             }""", index)
         with event.value.path().open("rb") as source, path.open("xb") as output:
             shutil.copyfileobj(source, output)
-        print("Saved", path)
+        print("Saved", repr(str(path)))

@@ -269,3 +269,32 @@ For OpenDrop peers on a link with IPv6 multicast, put `--interface NAME`
 between `airdrop` and the action on each device. The default is `awdl0`.
 On Linux, `bash tests/airdrop.sh` tests discovery and byte-for-byte transfers
 in both directions with stock OpenDrop on an isolated virtual link.
+
+## PairDrop
+
+Open a trusted [PairDrop](https://github.com/schlagmichdoch/PairDrop)
+site in the other browser, create a temporary room and copy its invitation
+URL. Keep that tab open. Sekai runs the site's JavaScript in a fresh
+Chromium session with access to the files you select.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+room='https://pairdrop.net/?room_id=abcde'
+./sekai pairdrop --room "$room" discover
+./sekai pairdrop --room "$room" send --to "$peer_id" photo.jpg notes.txt
+./sekai pairdrop --room "$room" receive --out Downloads
+```
+
+Replace the example URL with the invitation and set `peer_id` to the ID
+printed beside the intended browser's name. Accept the offer in that
+browser. A successful send confirms receipt in the browser.
+
+To receive, select the name Sekai prints and confirm the offer in the
+terminal. Use `--yes` only if you trust everyone in the room. Sekai accepts
+one batch of nonempty files into an existing directory (default current
+directory) and refuses existing names. Local-network discovery is disabled.
+
+Run `python3 tests/pairdrop.py http://localhost:29681/` with a dedicated
+PairDrop site at that address. The test creates a room and compares files
+in both directions with the stock browser client.

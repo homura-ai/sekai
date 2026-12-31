@@ -118,7 +118,7 @@ def main():
     actions = pair.add_subparsers(dest="action", required=True)
     actions.add_parser("discover", help="list browser peers in the room")
     send = actions.add_parser("send", help="send files")
-    send.add_argument("--to", required=True, help="peer ID or unique display name")
+    send.add_argument("--to", required=True, help="peer ID from discovery")
     send.add_argument("paths", nargs="+")
     receive = actions.add_parser("receive", help="wait for one transfer")
     receive.add_argument("--out", default=".", help="existing destination directory")
