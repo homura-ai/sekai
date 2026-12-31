@@ -233,6 +233,15 @@ def main():
     receive.add_argument("magnet")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    psi = backends.add_parser("psitransfer", help="share a group of files by link")
+    actions = psi.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="upload files and print one share link")
+    send.add_argument("--server", required=True, help="PsiTransfer base URL")
+    send.add_argument("paths", nargs="+")
+    receive = actions.add_parser("receive", help="download all files from a share link")
+    receive.add_argument("link")
+    receive.add_argument("--out", default=".", help="existing destination directory")
+
     piping = backends.add_parser("piping", help="stream a file through Piping Server")
     actions = piping.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="stream a file to an HTTP receiver")
@@ -244,6 +253,9 @@ def main():
 
     args = parser.parse_args()
 
+    if args.backend == "psitransfer":
+        from psitransfer_transfer import run
+        return run(args, psi)
     if args.backend == "piping":
         from piping_transfer import run
         return run(args, piping)

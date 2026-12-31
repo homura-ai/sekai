@@ -28,7 +28,7 @@
 - [x] [Nextcloud](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html) — Upload and download files through WebDAV, including public shares with the appropriate permissions.
 - [x] [Warpinator](https://github.com/linuxmint/warpinator) — Discover nearby peers and transfer files both ways with the Linux Mint client.
 - [x] [Piping Server](https://github.com/nwtgck/piping-server) — Stream a file between sekai and an HTTP client using a shared path.
-- [ ] [PsiTransfer](https://github.com/psi-4ward/psitransfer) — Upload a group of files and retrieve it through the generated link.
+- [x] [PsiTransfer](https://github.com/psi-4ward/psitransfer) — Upload a group of files and retrieve it through the generated link.
 - [ ] [Gokapi](https://github.com/Forceu/Gokapi) — Create expiring download links and verify expiration.
 - [x] [Dufs](https://github.com/sigoden/dufs) — Browse a share and transfer files over HTTP and WebDAV.
 - [ ] [MicroBin](https://github.com/szabodanika/microbin) — Share text and file attachments and open the resulting links.

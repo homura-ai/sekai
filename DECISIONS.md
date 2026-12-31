@@ -21,3 +21,4 @@
 - [Nextcloud](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:4cd87aa4-55ee-47f0-914e-8ea134aa3cc2) creates new files only. Choose a different destination or use the Nextcloud web interface to replace an existing file.
 - [Warpinator](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:cf5bad02-6816-4ede-add1-311546a00a36) uses the Linux Mint desktop client’s group, approval and save settings. Change them in Warpinator Preferences or quit Warpinator to stop receiving.
 - [Dufs](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:dbd1ddf7-ceb2-41f3-b39d-05be14807eef) requests create-only uploads and saves downloads to new files. Choose another filename or use the Dufs web interface to replace a file.
+- [PsiTransfer](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:b5ea56fc-d78b-4296-a5b0-15733c1c73e7) uses the server’s default retention. Use the web uploader to choose a different expiry.
