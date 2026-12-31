@@ -266,6 +266,15 @@ def main():
     receive.add_argument("file_id")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    box = backends.add_parser("box", help="transfer files with Box")
+    actions = box.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="create a file and print its Box ID")
+    send.add_argument("--folder", required=True, help="shared Box folder ID")
+    send.add_argument("path", help="local file")
+    receive = actions.add_parser("receive", help="download a file by Box ID")
+    receive.add_argument("file_id")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     cloud = backends.add_parser("nextcloud", help="transfer files over Nextcloud WebDAV")
     cloud.add_argument("server", help="Nextcloud installation URL")
     access = cloud.add_mutually_exclusive_group(required=True)
@@ -391,6 +400,9 @@ def main():
         from piping_transfer import run
         return run(args, piping)
 
+    if args.backend == "box":
+        from box_transfer import run
+        return run(args, box)
     if args.backend == "drive":
         from drive_transfer import run
         return run(args, drive)
