@@ -113,7 +113,21 @@ def main():
     receive.add_argument("--yes", action="store_true", required=True,
                          help="allow unauthenticated uploads on all interfaces")
 
+    pair = backends.add_parser("pairdrop", help="join a temporary PairDrop room")
+    pair.add_argument("--room", required=True, help="trusted invitation URL with ?room_id=abcde")
+    actions = pair.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list browser peers in the room")
+    send = actions.add_parser("send", help="send files")
+    send.add_argument("--to", required=True, help="peer ID from discovery")
+    send.add_argument("paths", nargs="+")
+    receive = actions.add_parser("receive", help="wait for one transfer")
+    receive.add_argument("--out", default=".", help="existing destination directory")
+    receive.add_argument("--yes", action="store_true", help="accept the first offer automatically")
     args = parser.parse_args()
+
+    if args.backend == "pairdrop":
+        from pairdrop import run
+        return run(args, pair)
 
     if args.backend == "sharedrop":
         from sharedrop import run
