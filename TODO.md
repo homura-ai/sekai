@@ -11,7 +11,7 @@
 - [x] [Quick Share](https://github.com/grishka/NearDrop) — Exchange files with nearby Android devices through the system share menu.
 - [x] [Taildrop](https://tailscale.com/taildrop) — Transfer files between a user's own Tailscale devices.
 - [x] [Sendme](https://github.com/n0-computer/sendme) — Generate and accept Iroh transfer tickets.
-- [ ] [Snapdrop](https://github.com/RobinLinus/snapdrop) — Discover and exchange files with Snapdrop browser peers.
+- [x] [Snapdrop](https://github.com/RobinLinus/snapdrop) — Discover and exchange files with Snapdrop browser peers.
 - [ ] [ShareDrop](https://github.com/ShareDropio/sharedrop) — Join ShareDrop rooms and exchange files with browser peers.
 - [ ] [AirDrop via OpenDrop](https://github.com/seemoo-lab/opendrop) — Experiment with discovery and transfers on compatible hardware.
 - [ ] [Portal](https://github.com/SpatiumPortae/portal) — Generate and accept transfer codes compatible with the Portal CLI.

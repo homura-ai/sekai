@@ -158,3 +158,31 @@ Linux. It starts a loopback relay on ports 29109–29113, transfers a folder
 in both directions with each peer, and compares the received contents.
 
 See the [integration checklist](TODO.md) for planned support.
+
+## Snapdrop
+
+Use a trusted [Snapdrop](https://github.com/RobinLinus/snapdrop) site on
+both devices. Sekai runs the site's JavaScript in a fresh headless Chromium
+session. Install Playwright in the Python environment that runs Sekai.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+site=https://snapdrop.example.org/
+./sekai snapdrop --server "$site" discover
+./sekai snapdrop --server "$site" send --to "Blue Fox" photo.jpg notes.txt
+./sekai snapdrop --server "$site" receive --out Downloads
+```
+
+Replace the example URL with your site's address. Keep the browser tab open
+on the same network. Use the peer ID from discovery if names overlap.
+Snapdrop cannot transfer empty files. A completed send means the browser
+received the file. Its user still chooses whether to save it.
+
+For incoming files, select the name printed by Sekai in the other browser.
+Sekai prompts before saving each file in the existing output directory
+(default current directory) and skips existing names. Use `--yes` to save
+automatically on a trusted network. Stop listening with Ctrl+C.
+
+To test both directions, run `python3 tests/snapdrop.py "$site"` against a
+dedicated Snapdrop deployment. The test uses the stock browser interface.
