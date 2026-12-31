@@ -162,6 +162,12 @@ def main():
     download.add_argument("url", help="complete Send link including the # key")
     download.add_argument("--out", required=True, help="new destination file")
 
+    pizza = backends.add_parser("filepizza", help="receive files from a FilePizza browser sender")
+    actions = pizza.add_subparsers(dest="action", required=True)
+    pizza_receive = actions.add_parser("receive", help="download files from a transfer link")
+    pizza_receive.add_argument("link", help="FilePizza download URL")
+    pizza_receive.add_argument("--out", default=".", help="destination directory")
+
     args = parser.parse_args()
 
     if args.backend == "onionshare":
@@ -197,6 +203,8 @@ def main():
         command = ["opendrop", action, f"--interface={args.interface}"]
         if args.action == "send":
             command.extend([f"--receiver={args.to}", f"--file={args.path}"])
+    elif args.backend == "filepizza":
+        command = ["filepizza", "receive", f"--output={args.out}", "--", args.link]
     elif args.backend == "portal":
         command = ["portal", args.action, "--tui-style=raw"]
         if args.relay:
