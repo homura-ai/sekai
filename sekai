@@ -62,9 +62,23 @@ def main():
     receive.add_argument("code", nargs="?", help="prompt if omitted")
     receive.add_argument("--out", help="existing destination directory")
     receive.add_argument("--yes", action="store_true", help="accept the incoming transfer")
+
+    sendme = backends.add_parser("sendme", help="transfer by Iroh ticket")
+    sendme.add_argument("--no-relay", action="store_true", help="use direct connections only")
+    actions = sendme.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="share one file or folder and print a ticket")
+    send.add_argument("path")
+    receive = actions.add_parser("receive", help="download from a Sendme ticket")
+    receive.add_argument("ticket")
+    receive.add_argument("--out", help="existing destination directory")
     args = parser.parse_args()
 
-    if args.backend == "wormhole":
+    if args.backend == "sendme":
+        command = ["sendme", args.action]
+        if args.no_relay:
+            command.extend(["--relay", "disabled"])
+        command.extend(["--", args.path if args.action == "send" else args.ticket])
+    elif args.backend == "wormhole":
         command = ["wormhole", args.action]
         if args.action == "send":
             command.extend(["--", args.path])
@@ -73,16 +87,6 @@ def main():
                 command.append("--accept-file")
             if args.code:
                 command.extend(["--", args.code])
-            if args.out is not None:
-                # Resolve PATH before changing directories. Wormhole's -o allows overwrites.
-                executable = shutil.which("wormhole")
-                if not executable:
-                    parser.exit(1, "Install wormhole on PATH.\n")
-                command[0] = os.path.abspath(executable)
-                try:
-                    os.chdir(args.out)
-                except OSError as error:
-                    parser.exit(1, f"Cannot receive in {args.out}: {error}\n")
     elif args.backend == "quickshare":
         # A saved auto_accept setting would bypass consent without --yes.
         command = ["quickshare", "--config", os.devnull, args.action]
@@ -125,6 +129,17 @@ def main():
             command.extend(["--", args.out])
     else:
         command = akesi_command(args)
+
+    if args.backend in ("wormhole", "sendme") and args.action == "receive" and args.out is not None:
+        # Both clients receive in the working directory. Resolve relative PATH entries first.
+        executable = shutil.which(command[0])
+        if not executable:
+            parser.exit(1, f"Install {command[0]} on PATH.\n")
+        command[0] = os.path.abspath(executable)
+        try:
+            os.chdir(args.out)
+        except OSError as error:
+            parser.exit(1, f"Cannot receive in {args.out}: {error}\n")
 
     try:
         os.execvp(command[0], command)

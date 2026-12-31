@@ -100,7 +100,33 @@ offer, or use `--yes` to accept automatically. The destination must exist
 and defaults to the current directory. Wormhole refuses a transfer
 if the destination name already exists.
 
+## Sendme
+
+Put [Sendme v0.37.3](https://github.com/n0-computer/sendme/releases/tag/v0.37.3)
+on PATH. Share one file or folder and leave the sender running.
+
+```sh
+./sekai sendme send "trip notes"
+```
+
+Privately share the `blob…` ticket from the printed `sendme receive`
+command. Anyone with the ticket can download while the sender is running.
+Stop sharing with Ctrl+C. The recipient can use that command directly or
+pass the ticket to Sekai.
+
+```sh
+./sekai sendme receive --out Downloads "$ticket"
+```
+
+Receiving starts immediately in the specified existing directory or the
+current directory by default. For direct connections only, put `--no-relay`
+between `sendme` and the action on both devices.
+
 ## Interoperability tests
+
+With Sendme and GNU `timeout` on PATH, run `bash tests/sendme.sh`. It
+compares a folder and a file transferred in opposite directions with the
+stock client, with relays disabled.
 
 With `magic-wormhole` and `magic-wormhole-mailbox-server` installed in the
 same environment and GNU `timeout` on PATH, run `bash tests/wormhole.sh`.
