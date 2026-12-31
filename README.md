@@ -357,3 +357,18 @@ Choose a new output filename. A single shared file keeps its original
 contents, while folders and multiple files arrive as one ZIP. Downloads
 may consume a single-use link. To use a different local Tor port, put
 `--socks-port 9150` between `onionshare` and the action (default 9050).
+
+## Send
+
+Install [ffsend 0.2.77](https://github.com/timvisee/ffsend/releases/tag/v0.2.77)
+on PATH and use the base URL of your [Send](https://github.com/timvisee/send)
+instance.
+
+```sh
+./sekai send upload --host https://send.example.org photo.jpg
+./sekai send download --out saved.jpg 'https://send.example.org/download/ID/#KEY'
+```
+
+Share the entire printed link privately. The part after `#` contains the
+decryption key. Either endpoint can use stock ffsend. Choose a new filename
+for `--out`. To test both directions, run `tests/send.sh https://send.example.org`.

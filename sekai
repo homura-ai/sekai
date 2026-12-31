@@ -153,6 +153,15 @@ def main():
     upload.add_argument("url", help="OnionShare receive link")
     upload.add_argument("paths", nargs="+", help="files to upload")
 
+    service = backends.add_parser("send", help="exchange encrypted links with a Send server")
+    actions = service.add_subparsers(dest="action", required=True)
+    upload = actions.add_parser("upload", help="upload a file and print its private link")
+    upload.add_argument("--host", required=True, help="self-hosted Send base URL")
+    upload.add_argument("path", help="file to upload")
+    download = actions.add_parser("download", help="download a file from a Send link")
+    download.add_argument("url", help="complete Send link including the # key")
+    download.add_argument("--out", required=True, help="new destination file")
+
     args = parser.parse_args()
 
     if args.backend == "onionshare":
@@ -175,7 +184,15 @@ def main():
         from snapdrop import run
         return run(args, snap)
 
-    if args.backend == "airdrop":
+    if args.backend == "send":
+        command = ["ffsend", args.action]
+        if args.action == "upload":
+            command.extend(["--quiet", f"--host={args.host}", "--", args.path])
+        else:
+            if os.path.lexists(args.out):
+                download.error("--out must be a new file")
+            command.extend([f"--output={args.out}", "--", args.url])
+    elif args.backend == "airdrop":
         action = "find" if args.action == "discover" else args.action
         command = ["opendrop", action, f"--interface={args.interface}"]
         if args.action == "send":
