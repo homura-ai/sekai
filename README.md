@@ -339,3 +339,21 @@ Compare the six-digit codes before accepting. Sekai uses the CLI's saved
 identity and trust list. Trusted senders are accepted automatically. Others
 require confirmation in a terminal unless you use `--yes`, which accepts
 everyone. Receive saves in the current directory by default. Stop with Ctrl+C.
+
+## OnionShare
+
+Install `python3 -m pip install 'requests[socks]' requests-toolbelt` in
+your Python environment and start Tor with a local SOCKS listener. Use
+the full HTTP onion address from an [OnionShare](https://onionshare.org/)
+share or receive page. For a private link, configure the sender’s client
+authorization key in the Tor instance that owns the SOCKS port first.
+
+```sh
+./sekai onionshare download "$SHARE_URL" --out shared.zip
+./sekai onionshare upload "$RECEIVE_URL" photo.jpg "trip notes.txt"
+```
+
+Choose a new output filename. A single shared file keeps its original
+contents, while folders and multiple files arrive as one ZIP. Downloads
+may consume a single-use link. To use a different local Tor port, put
+`--socks-port 9150` between `onionshare` and the action (default 9050).
