@@ -322,6 +322,14 @@ def main():
     receive.add_argument("link")
     receive.add_argument("--out", default=".", help="existing destination directory")
 
+    ipfs = backends.add_parser("ipfs", help="transfer a file by IPFS CID with Kubo")
+    actions = ipfs.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="add and pin a file, then print its public CID")
+    send.add_argument("path", help="local file")
+    receive = actions.add_parser("receive", help="fetch a file by content identifier")
+    receive.add_argument("cid", help="bare file CID")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     piping = backends.add_parser("piping", help="stream a file through Piping Server")
     actions = piping.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="stream a file to an HTTP receiver")
@@ -333,6 +341,9 @@ def main():
 
     args = parser.parse_args()
 
+    if args.backend == "ipfs":
+        from ipfs_transfer import run
+        return run(args, ipfs)
     if args.backend == "bittorrent":
         from bittorrent_transfer import run
         return run(args, bt)
