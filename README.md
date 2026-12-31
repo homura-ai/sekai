@@ -566,3 +566,19 @@ the action. Use HTTPS for passwords outside localhost. Uploads require
 write access and `--allow-upload` on the server. Sekai sends HTTP PUT with
 `If-None-Match: *` to request creation only (verified with Dufs 0.49.0).
 Downloads use HTTP GET and require a new local filename.
+
+## PsiTransfer
+
+Use a [PsiTransfer](https://github.com/psi-4ward/psitransfer) server that
+allows uploads and downloads without a password. No extra CLI is required.
+
+```sh
+./sekai psitransfer send --server https://files.example.org photo.jpg "trip notes.txt"
+./sekai psitransfer receive https://files.example.org/SHARE_ID --out Downloads
+```
+
+Send prints one private link for the whole group using the server’s default
+retention. Anyone with the link can download the files in a browser or with
+`receive`. Use distinct filenames. Receive saves to an existing directory
+(default current directory) and refuses to overwrite files. If a download fails,
+files already saved remain in that directory.
