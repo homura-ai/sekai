@@ -838,3 +838,27 @@ to still be available in Dropbox's version history.
 
 Run `python tests/dropbox_transfer_test.py` to exercise the official client
 against a local Dropbox API fixture without an account.
+
+## Microsoft OneDrive
+
+Install Python `requests` and set `ONEDRIVE_TOKEN` to a Microsoft Graph
+delegated access token with `Files.ReadWrite` permission. Send a nonempty
+file to the signed-in user's drive root under its local name. An existing
+remote name causes a conflict.
+
+```sh
+./sekai onedrive send video.mp4 --session video.session
+./sekai onedrive resume video.mp4 --session video.session
+./sekai onedrive receive ITEM_ID --out saved.mp4
+```
+
+Run `resume` only after an interruption, with the same unchanged source and
+the private session file created by `send`. Keep that file in a trusted
+directory. It contains a preauthorized URL. Sekai queries the next byte
+from [Microsoft Graph](https://learn.microsoft.com/graph/api/driveitem-createuploadsession)
+and removes the session file on completion. If the session expires, check
+OneDrive for the completed file before starting again with a new session.
+Use the printed item ID with `receive`, which requires a new output path.
+
+Run `python tests/onedrive.py` with rclone 1.76.1 on PATH to check interrupted
+upload, resume and retrieval with Sekai and rclone against a local fixture.
