@@ -18,7 +18,7 @@
 - [x] [PairDrop](https://github.com/schlagmichdoch/PairDrop) — Join a temporary room and exchange files with browser peers.
 - [ ] [LANDrop](https://github.com/LANDrop/LANDrop) — Discover LAN peers and test transfers in both directions with desktop and mobile clients.
 - [x] [KDE Connect](https://userbase.kde.org/KDEConnect) — Send files to paired devices and accept incoming shares.
-- [ ] [OnionShare](https://github.com/onionshare/onionshare) — Download from share links and upload to receive pages over Tor.
+- [x] [OnionShare](https://github.com/onionshare/onionshare) — Download from share links and upload to receive pages over Tor.
 - [ ] [qrcp](https://github.com/claudiodangelis/qrcp) — Scan a qrcp QR code to download or upload files over Wi-Fi.
 - [ ] [FilePizza](https://github.com/kern/filepizza) — Open a transfer link and receive a file directly from a browser sender.
 - [ ] [Send](https://github.com/timvisee/send) — Exchange encrypted links with [ffsend](https://github.com/timvisee/ffsend) through a self-hosted Send instance.

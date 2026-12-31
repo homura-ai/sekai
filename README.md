@@ -318,3 +318,21 @@ KDE Connect automatically accepts files from paired devices into its
 configured folder (usually Downloads). The receive command prints the
 sender ID and local file URL as each file arrives. Ctrl+C stops reporting.
 To stop accepting files, disable the Share plugin for that device.
+
+## OnionShare
+
+Install `python3 -m pip install 'requests[socks]' requests-toolbelt` in
+your Python environment and start Tor with a local SOCKS listener. Use
+the full HTTP onion address from an [OnionShare](https://onionshare.org/)
+share or receive page. For a private link, configure the sender’s client
+authorization key in the Tor instance that owns the SOCKS port first.
+
+```sh
+./sekai onionshare download "$SHARE_URL" --out shared.zip
+./sekai onionshare upload "$RECEIVE_URL" photo.jpg "trip notes.txt"
+```
+
+Choose a new output filename. A single shared file keeps its original
+contents, while folders and multiple files arrive as one ZIP. Downloads
+may consume a single-use link. To use a different local Tor port, put
+`--socks-port 9150` between `onionshare` and the action (default 9050).
