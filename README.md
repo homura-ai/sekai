@@ -772,3 +772,27 @@ Slides require export and cannot be downloaded as binary files this way.
 
 Run `python tests/drive.py` to exercise both commands with Google's client
 against a local Drive v3 HTTP fixture. This test uses no account.
+
+## Matrix
+
+Install [matrix-commander](https://github.com/8go/matrix-commander) and
+`matrix-nio[e2e]` in the Python environment running Sekai (tested with
+8.0.6 and 0.26.0). Use a dedicated device for an account already in the
+room. Log in once and keep its credentials and encryption store together.
+
+```sh
+mkdir -m 700 ~/.sekai-matrix
+matrix-commander --credentials ~/.sekai-matrix/credentials.json --store ~/.sekai-matrix/store --login password
+./sekai matrix --session ~/.sekai-matrix --room '!room:example.org' send notes.pdf
+./sekai matrix --session ~/.sekai-matrix --room '!room:example.org' receive '$event' --out notes.pdf
+```
+
+Use the room ID and event ID from the message link. Send prints the event
+ID. Receive needs a new file path and holds the attachment in memory.
+In encrypted rooms the device needs the message key to receive. Verify
+recipient devices with matrix-commander before sending, or use
+`send --allow-unverified` to share keys with unverified devices too.
+Matrix-nio remembers that exception for those devices across rooms and
+future commands. Use a fresh session to start with fresh trust decisions.
+In plain rooms the homeserver can read the file. Run only one command at
+a time with this session since each sync advances the device's position.
