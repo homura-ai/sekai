@@ -13,3 +13,4 @@
 - [OnionShare](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:e82efd21-d51e-4f76-8a40-75588dbd2d0f) uses local Tor on port 9050 and saves to a new file chosen with `--out`. Change `--socks-port` to switch Tor instances or `--out` to choose another filename.
 - [Send](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:c01e4c29-0ef4-405d-93f7-0f332bd2eaa0) requires an explicit upload host to avoid ffsend’s public default. Change `--host` to switch instances.
 - [qrcp](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:3989c4dd-58c3-47cc-80d8-e97537ab76ed) scans a saved QR image without camera access. Pass the URL printed by qrcp to skip image decoding.
+- [FilePizza](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:d180fbc2-5c59-4420-998b-ef23764e024f) uses the upstream CLI and keeps its overwrite protection. Use `--out` with a fresh directory to receive a conflicting filename.

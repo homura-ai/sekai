@@ -392,3 +392,17 @@ the printed URL in place of the image.
 Choose a new output filename. Multiple files or directories arrive as a
 single ZIP. Only scan codes from a trusted peer. The code determines where
 uploads go, and qrcp uses unencrypted HTTP by default.
+
+## FilePizza
+
+Put the [FilePizza v2.0.2 CLI](https://github.com/kern/filepizza/releases/tag/v2.0.2)
+on PATH. Ask the sender to keep their browser tab open and use the short or
+long download link they share.
+
+```sh
+./sekai filepizza receive https://file.pizza/download/abcd1234 --out Downloads
+```
+
+The CLI receives all offered files over WebRTC into the current directory
+or the directory given with `--out`. It refuses to overwrite existing files.
+For a protected transfer, set `FILEPIZZA_PASSWORD` for this command.
