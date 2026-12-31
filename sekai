@@ -183,7 +183,18 @@ def main():
     upload.add_argument("url", help="readable and writable destination folder URL")
     upload.add_argument("path", help="local file")
 
+    sync = backends.add_parser("syncthing", help="share a folder with a paired Syncthing device")
+    sync.add_argument("--port", type=int, default=8384, help="local Syncthing GUI port")
+    actions = sync.add_subparsers(dest="action", required=True)
+    offer = actions.add_parser("offer", help="offer an ongoing send-only share")
+    offer.add_argument("--to", required=True, help="full paired device ID")
+    offer.add_argument("folder", help="existing directory")
+
     args = parser.parse_args()
+
+    if args.backend == "syncthing":
+        from syncthing_transfer import run
+        return run(args, sync)
 
     if args.backend == "copyparty":
         from copyparty_transfer import run

@@ -23,7 +23,7 @@
 - [x] [FilePizza](https://github.com/kern/filepizza) — Open a transfer link and receive a file directly from a browser sender.
 - [x] [Send](https://github.com/timvisee/send) — Exchange encrypted links with [ffsend](https://github.com/timvisee/ffsend) through a self-hosted Send instance.
 - [ ] [WebTorrent](https://github.com/webtorrent/webtorrent) — Seed a file and receive it from a magnet link using browser peers.
-- [ ] [Syncthing](https://github.com/syncthing/syncthing) — Offer a selected folder to a paired device and verify synchronization.
+- [x] [Syncthing](https://github.com/syncthing/syncthing) — Offer a selected folder to a paired device and verify synchronization.
 - [x] [copyparty](https://github.com/9001/copyparty) — Resume interrupted uploads and verify the completed file.
 - [ ] [Nextcloud](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html) — Upload and download files through WebDAV, including public shares with the appropriate permissions.
 - [ ] [Warpinator](https://github.com/linuxmint/warpinator) — Discover nearby peers and transfer files both ways with the Linux Mint client.
