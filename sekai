@@ -3,6 +3,7 @@
 
 import argparse
 import os
+import shutil
 
 
 def main():
@@ -52,9 +53,37 @@ def main():
     receive.add_argument("--out", default=".", help="destination directory")
     receive.add_argument("--name", help="device name shown in Quick Share")
     receive.add_argument("--yes", action="store_true", help="accept all transfers automatically")
+
+    wormhole = backends.add_parser("wormhole", help="transfer by Magic Wormhole code")
+    actions = wormhole.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="send one file or folder")
+    send.add_argument("path")
+    receive = actions.add_parser("receive", help="receive by code")
+    receive.add_argument("code", nargs="?", help="prompt if omitted")
+    receive.add_argument("--out", help="existing destination directory")
+    receive.add_argument("--yes", action="store_true", help="accept the incoming transfer")
     args = parser.parse_args()
 
-    if args.backend == "quickshare":
+    if args.backend == "wormhole":
+        command = ["wormhole", args.action]
+        if args.action == "send":
+            command.extend(["--", args.path])
+        else:
+            if args.yes:
+                command.append("--accept-file")
+            if args.code:
+                command.extend(["--", args.code])
+            if args.out is not None:
+                # Resolve PATH before changing directories. Wormhole's -o allows overwrites.
+                executable = shutil.which("wormhole")
+                if not executable:
+                    parser.exit(1, "Install wormhole on PATH.\n")
+                command[0] = os.path.abspath(executable)
+                try:
+                    os.chdir(args.out)
+                except OSError as error:
+                    parser.exit(1, f"Cannot receive in {args.out}: {error}\n")
+    elif args.backend == "quickshare":
         # A saved auto_accept setting would bypass consent without --yes.
         command = ["quickshare", "--config", os.devnull, args.action]
         if args.action == "send":

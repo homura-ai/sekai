@@ -84,7 +84,33 @@ on the phone.
 ./sekai quickshare send --to "Pixel 8" photo.jpg "trip notes.txt"
 ```
 
+## Magic Wormhole
+
+Install the [original Magic Wormhole CLI](https://github.com/magic-wormhole/magic-wormhole)
+with `wormhole` on PATH. Send one file or folder and share the displayed
+one-time code privately with the recipient. Leave the sender running.
+
+```sh
+./sekai wormhole send "trip notes"
+./sekai wormhole receive --out Downloads
+```
+
+Enter the code at the prompt or pass it after `receive`. Confirm the
+offer, or use `--yes` to accept automatically. The destination must exist
+and defaults to the current directory. Wormhole refuses a transfer
+if the destination name already exists.
+
 ## Interoperability tests
+
+With `magic-wormhole` and `magic-wormhole-mailbox-server` installed in the
+same environment and GNU `timeout` on PATH, run `bash tests/wormhole.sh`.
+It runs a local mailbox on port 29400, compares transfers in both directions
+with the original CLI and checks that a name collision leaves the file intact.
+
+For a manual check, send a file from Warp to Sekai. Then send a file from
+Sekai to each of Wormhole File Transfer and Wormhole William on Android.
+Enter each fresh code on the receiver and compare the downloaded files
+with the originals.
 
 With the Quick Share binary above on PATH, run `bash tests/quickshare.sh`
 on Linux with unprivileged user and network namespaces, util-linux, iproute2
