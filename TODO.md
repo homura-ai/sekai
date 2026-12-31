@@ -22,7 +22,7 @@
 - [x] [qrcp](https://github.com/claudiodangelis/qrcp) — Scan a qrcp QR code to download or upload files over Wi-Fi.
 - [x] [FilePizza](https://github.com/kern/filepizza) — Open a transfer link and receive a file directly from a browser sender.
 - [x] [Send](https://github.com/timvisee/send) — Exchange encrypted links with [ffsend](https://github.com/timvisee/ffsend) through a self-hosted Send instance.
-- [ ] [WebTorrent](https://github.com/webtorrent/webtorrent) — Seed a file and receive it from a magnet link using browser peers.
+- [x] [WebTorrent](https://github.com/webtorrent/webtorrent) — Seed a file and receive it from a magnet link using browser peers.
 - [x] [Syncthing](https://github.com/syncthing/syncthing) — Offer a selected folder to a paired device and verify synchronization.
 - [x] [copyparty](https://github.com/9001/copyparty) — Resume interrupted uploads and verify the completed file.
 - [ ] [Nextcloud](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html) — Upload and download files through WebDAV, including public shares with the appropriate permissions.

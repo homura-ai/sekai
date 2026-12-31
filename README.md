@@ -447,3 +447,25 @@ sharing, uncheck the device under Edit Folder → Sharing.
 
 Run `python3 tests/syncthing.py` with Syncthing v2 on PATH to verify an
 offer and file updates between two temporary local instances.
+
+## WebTorrent
+
+Install Node.js 22 and the browser client from this checkout.
+
+```sh
+npm install --no-save --ignore-scripts playwright@1.66.1 webtorrent@3.0.21 bittorrent-tracker@11.2.3
+npx playwright install chromium --only-shell
+./sekai webtorrent seed photo.jpg
+./sekai webtorrent receive 'magnet:?xt=urn:btih:…&tr=…' --out received.jpg
+```
+
+Leave the seeder running until the recipient finishes, then press Ctrl+C.
+Share the entire printed magnet and quote it in the shell. Use a nonempty
+file and a new output path. Both peers need WebRTC and a common WebSocket
+tracker. Use only trusted links, which can direct Chromium to local trackers.
+Seeding uses public trackers by default. To choose your own, add
+`--tracker wss://tracker.example.org` to `seed`. Anyone with the magnet can
+download the file. Receiving also shares pieces and buffers the file in memory.
+
+Run `node --test tests/webtorrent.mjs` for a two-way browser transfer
+against upstream WebTorrent with a loopback tracker.
