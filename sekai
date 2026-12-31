@@ -204,6 +204,14 @@ def main():
     download.add_argument("remote", help="relative filename")
     download.add_argument("--out", dest="path", required=True, help="new local file")
 
+    gokapi = backends.add_parser("gokapi", help="create expiring Gokapi download links")
+    actions = gokapi.add_subparsers(dest="action", required=True)
+    upload = actions.add_parser("upload", help="upload one file and print its download link")
+    upload.add_argument("path", help="local file")
+    upload.add_argument("--config", required=True, help="gokapi-cli login configuration file")
+    upload.add_argument("--days", type=int, default=1, help="days until expiry (default: 1)")
+    upload.add_argument("--downloads", type=int, help="expire after this many downloads")
+
     cloud = backends.add_parser("nextcloud", help="transfer files over Nextcloud WebDAV")
     cloud.add_argument("server", help="Nextcloud installation URL")
     access = cloud.add_mutually_exclusive_group(required=True)
@@ -312,6 +320,18 @@ def main():
                 receive.error("--out must be a new file in an existing directory")
             command = ["node", script, "receive", args.magnet, args.out]
 
+    elif args.backend == "gokapi":
+        # Gokapi treats zero and values above 100000 as unlimited.
+        if not 1 <= args.days <= 100000:
+            gokapi.error("--days must be between 1 and 100000")
+        if not os.path.isfile(args.path):
+            gokapi.error("expected a local file")
+        command = ["gokapi-cli", "upload", "--configuration", os.path.abspath(args.config),
+                   "--file", os.path.abspath(args.path), "--expiry-days", str(args.days)]
+        if args.downloads is not None:
+            if args.downloads < 1:
+                gokapi.error("--downloads must be positive")
+            command.extend(["--expiry-downloads", str(args.downloads)])
     elif args.backend == "send":
         command = ["ffsend", args.action]
         if args.action == "upload":

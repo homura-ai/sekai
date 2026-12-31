@@ -582,3 +582,19 @@ retention. Anyone with the link can download the files in a browser or with
 `receive`. Use distinct filenames. Receive saves to an existing directory
 (default current directory) and refuses to overwrite files. If a download fails,
 files already saved remain in that directory.
+
+## Gokapi
+
+Install [gokapi-cli 1.1.3](https://github.com/Forceu/Gokapi/releases/tag/v2.2.4)
+on PATH. Log in once with your Gokapi server URL and an API key with upload
+permission. Keep the login file private.
+
+```sh
+gokapi-cli login -c "$HOME/gokapi-cli.json"
+./sekai gokapi upload --config "$HOME/gokapi-cli.json" --days 3 --downloads 1 photo.jpg
+```
+
+Share the printed **File Download URL** privately. The recipient opens it
+in a browser. Links expire after one day by default. With `--downloads`,
+the link expires as soon as either limit is reached. The example permits
+one download within three days.
