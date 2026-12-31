@@ -183,6 +183,19 @@ def main():
     upload.add_argument("url", help="readable and writable destination folder URL")
     upload.add_argument("path", help="local file")
 
+    cloud = backends.add_parser("nextcloud", help="transfer files over Nextcloud WebDAV")
+    cloud.add_argument("server", help="Nextcloud installation URL")
+    access = cloud.add_mutually_exclusive_group(required=True)
+    access.add_argument("--user", help="account ID (set NEXTCLOUD_PASSWORD)")
+    access.add_argument("--share", help="public token (optional NEXTCLOUD_SHARE_PASSWORD)")
+    actions = cloud.add_subparsers(dest="action", required=True)
+    upload = actions.add_parser("upload", help="create a remote file")
+    upload.add_argument("path", help="local file")
+    upload.add_argument("remote", help="relative destination filename")
+    download = actions.add_parser("download", help="save a remote file")
+    download.add_argument("remote", help="relative filename or . for a single-file share")
+    download.add_argument("--out", dest="path", required=True, help="new local file")
+
     sync = backends.add_parser("syncthing", help="share a folder with a paired Syncthing device")
     sync.add_argument("--port", type=int, default=8384, help="local Syncthing GUI port")
     actions = sync.add_subparsers(dest="action", required=True)
@@ -213,6 +226,10 @@ def main():
     if args.backend == "piping":
         from piping_transfer import run
         return run(args, piping)
+
+    if args.backend == "nextcloud":
+        from nextcloud_transfer import run
+        return run(args, cloud)
 
     if args.backend == "syncthing":
         from syncthing_transfer import run

@@ -492,3 +492,28 @@ curl -fT photo.jpg https://relay.example/another-path
 Replace the example URLs with a trusted server and a fresh, unpredictable
 path for each transfer. Share the URL privately. Anyone with the URL can
 join first, and the relay can read the file even over HTTPS.
+
+## Nextcloud
+
+Use the installation URL (including any subdirectory) and a relative file
+path inside an existing folder. Use HTTPS except for local testing. For
+account transfers, set `NEXTCLOUD_PASSWORD` to an app password and use
+the user ID from your WebDAV URL.
+
+```sh
+./sekai nextcloud https://cloud.example.org --user alice upload photo.jpg "Trips/photo.jpg"
+./sekai nextcloud https://cloud.example.org --user alice download "Trips/photo.jpg" --out copy.jpg
+```
+
+For [public shares](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html#public-shares)
+on Nextcloud 29 or later, use the token after `/s/` in the link. Set
+`NEXTCLOUD_SHARE_PASSWORD` only for password-protected links. Paths start
+at the shared folder. For a single shared file, download `.` instead.
+
+```sh
+./sekai nextcloud https://cloud.example.org --share TOKEN upload photo.jpg photo.jpg
+./sekai nextcloud https://cloud.example.org --share TOKEN download photo.jpg --out copy.jpg
+```
+
+Choose a new filename on either end. Uploads need create permission and
+work with file drops. Downloads need read permission.

@@ -25,7 +25,7 @@
 - [x] [WebTorrent](https://github.com/webtorrent/webtorrent) — Seed a file and receive it from a magnet link using browser peers.
 - [x] [Syncthing](https://github.com/syncthing/syncthing) — Offer a selected folder to a paired device and verify synchronization.
 - [x] [copyparty](https://github.com/9001/copyparty) — Resume interrupted uploads and verify the completed file.
-- [ ] [Nextcloud](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html) — Upload and download files through WebDAV, including public shares with the appropriate permissions.
+- [x] [Nextcloud](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/basic.html) — Upload and download files through WebDAV, including public shares with the appropriate permissions.
 - [ ] [Warpinator](https://github.com/linuxmint/warpinator) — Discover nearby peers and transfer files both ways with the Linux Mint client.
 - [x] [Piping Server](https://github.com/nwtgck/piping-server) — Stream a file between sekai and an HTTP client using a shared path.
 - [ ] [PsiTransfer](https://github.com/psi-4ward/psitransfer) — Upload a group of files and retrieve it through the generated link.
