@@ -143,6 +143,16 @@ def main():
     send.add_argument("paths", nargs="+")
     actions.add_parser("receive", help="open Warpinator to receive files using its settings")
 
+    obex = backends.add_parser("obex", help="Bluetooth Object Push via BlueZ")
+    actions = obex.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="push a file to a Bluetooth device")
+    send.add_argument("--to", required=True, help="Bluetooth address")
+    send.add_argument("--channel", type=int, help="known RFCOMM channel (default: discover)")
+    send.add_argument("path")
+    receive = actions.add_parser("receive", help="accept one file from a Bluetooth device")
+    receive.add_argument("--from", dest="peer", required=True, help="Bluetooth address")
+    receive.add_argument("--out", required=True, help="new output file")
+
     kde = backends.add_parser("kdeconnect", help="transfer with paired KDE Connect devices")
     actions = kde.add_subparsers(dest="action", required=True)
     actions.add_parser("discover", help="list paired and reachable devices")
@@ -342,6 +352,10 @@ def main():
     if args.backend == "onionshare":
         from onion_transfer import run
         return run(args, onion)
+
+    if args.backend == "obex":
+        from obex_transfer import run
+        return run(args, obex)
 
     if args.backend == "kdeconnect":
         from kdeconnect import run
