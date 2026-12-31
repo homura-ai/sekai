@@ -45,7 +45,7 @@
 
 ## Cloud storage
 
-- [ ] [Google Drive](https://rclone.org/drive/) — Upload to a selected folder and download by file ID.
+- [x] [Google Drive](https://rclone.org/drive/) — Upload to a selected folder and download by file ID.
 - [ ] [Microsoft OneDrive](https://rclone.org/onedrive/) — Resume a large upload and retrieve the completed file.
 - [ ] [Dropbox](https://rclone.org/dropbox/) — Upload a file and retrieve a selected revision.
 - [ ] [Box](https://rclone.org/box/) — Exchange files in a shared folder and test read-only access.

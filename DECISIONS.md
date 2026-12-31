@@ -30,3 +30,4 @@
 - [Sekai Bluetooth OBEX](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:5d6c7063-aad7-41e0-a2e8-db31a51d401c) accepts one push from the specified address into a new file. Stop with Ctrl+C and restart with a different `--from` or `--out` to change it.
 - [SMB](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:59d15f3b-30a1-4a32-8bb3-83f2dbda8b98) uses Samba’s smbclient and stages uploads before renaming to protect existing files. Use smbclient directly to overwrite a destination.
 - [Sekai IPFS integration](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:632bf0ee-0141-4f89-8536-9bb2ad9f55f7) pins sent files on the local Kubo node for availability. Release a pin with `ipfs pin rm CID`.
+- [Google Drive](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:f40b396a-d944-44ff-81a4-aa0da5199d6e) uses Google’s Python client and creates new files on both ends. Use Drive directly to update an existing file.

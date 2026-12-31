@@ -257,6 +257,15 @@ def main():
     download.add_argument("remote", help="remote filename")
     download.add_argument("--out", dest="path", required=True, help="new local file")
 
+    drive = backends.add_parser("drive", help="transfer files with Google Drive")
+    actions = drive.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="create a file and print its Drive ID")
+    send.add_argument("--folder", required=True, help="Drive folder ID or root")
+    send.add_argument("path", help="local file")
+    receive = actions.add_parser("receive", help="download a file by Drive ID")
+    receive.add_argument("file_id")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     cloud = backends.add_parser("nextcloud", help="transfer files over Nextcloud WebDAV")
     cloud.add_argument("server", help="Nextcloud installation URL")
     access = cloud.add_mutually_exclusive_group(required=True)
@@ -367,6 +376,9 @@ def main():
         from piping_transfer import run
         return run(args, piping)
 
+    if args.backend == "drive":
+        from drive_transfer import run
+        return run(args, drive)
     if args.backend in ("nextcloud", "dufs"):
         from webdav_transfer import run
         return run(args, cloud if args.backend == "nextcloud" else dufs)

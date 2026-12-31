@@ -750,3 +750,25 @@ pin. Other nodes may retain copies.
 
 Run `tests/ipfs.sh` with Kubo on PATH to check both directions against the
 stock CLI using two temporary loopback nodes. Tested with Kubo 0.43.2.
+
+## Google Drive
+
+Install Google's Python client with `python -m pip install google-api-python-client`.
+Enable the Drive API in your Google Cloud project and configure
+[Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc)
+with the Drive scope (`https://www.googleapis.com/auth/drive`). For user
+credentials, grant that scope during authorization. The account needs write
+access to the destination folder and read access to files you download.
+
+```sh
+./sekai drive send --folder FOLDER_ID photo.jpg
+./sekai drive receive FILE_ID --out saved.jpg
+```
+
+Use the ID after `/folders/` in the folder URL or `root` for My Drive.
+Sending creates a new file even if the name already exists and prints its ID.
+Receive takes that ID and writes a new local file. Google Docs, Sheets and
+Slides require export and cannot be downloaded as binary files this way.
+
+Run `python tests/drive.py` to exercise both commands with Google's client
+against a local Drive v3 HTTP fixture. This test uses no account.
