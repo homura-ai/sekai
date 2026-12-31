@@ -632,3 +632,27 @@ Send prints one **public, unencrypted** paste link using the server’s
 default expiry. Use distinct filenames even after spaces and other unsafe
 characters become underscores. Open launches the link in your default
 browser to read the text and download attachments.
+
+## SFTP
+
+Install [Paramiko](https://www.paramiko.org/) with `python3 -m pip install paramiko`
+in the Python environment that runs Sekai. Obtain the server's OpenSSH host
+public key from its administrator over a trusted channel. Add it to
+`~/.ssh/known_hosts` using the hostname (or `[hostname]:port` for a nonstandard
+port). Sekai rejects unknown or mismatched keys. If your file contains
+OpenSSH markers such as `@revoked` or `@cert-authority`, use `--known-hosts`
+with a dedicated file containing the server’s verified, current public key.
+
+```sh
+./sekai sftp files.example.org --user alice upload photo.jpg "trip photos/photo.jpg"
+./sekai sftp files.example.org --user alice download "trip photos/photo.jpg" --out copy.jpg
+```
+
+Use `--port`, `--known-hosts FILE` or `--identity FILE` before the action to
+select a different port, trusted key file or private key. By default Sekai uses
+your local username, port 22 and SSH agent or standard private keys. Load
+passphrase-protected keys into your agent. SSH config aliases aren't read.
+
+Each transfer creates one new file in an existing directory. Relative remote
+paths start in the server's login directory. An interrupted upload may leave
+a partial file on the server.

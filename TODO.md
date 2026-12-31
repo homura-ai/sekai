@@ -36,7 +36,7 @@
 
 ## File transfer protocols and networks
 
-- [ ] [SFTP](https://man.openbsd.org/sftp) — Verify the host key and exchange files with an OpenSSH server.
+- [x] [SFTP](https://man.openbsd.org/sftp) — Verify the host key and exchange files with an OpenSSH server.
 - [ ] [SMB](https://www.samba.org/samba/docs/current/man-html/smbclient.1.html) — Browse shares and test uploads and downloads with Samba and Windows.
 - [ ] [Bluetooth OBEX](https://bluez.readthedocs.io/en/latest/obex-api/) — Send and accept Object Push transfers between nearby devices.
 - [ ] [BitTorrent](https://www.bittorrent.org/beps/bep_0003.html) — Seed and download a torrent with a native desktop peer and verify piece hashes.

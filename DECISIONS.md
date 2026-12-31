@@ -25,3 +25,4 @@
 - [Gokapi](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:57ee56a5-2758-4138-a291-53a5df11f2af) links expire after one day by default. Set `--days` to change the lifetime and `--downloads` to cap downloads.
 - [tus](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:7c181c4e-82cb-4f8e-abc7-dfb57ce606fc) uses an explicit resume URL without saving local state. Use `send` to start over.
 - [MicroBin](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:d9a6bccd-015e-411b-8ffc-9abfb3835483) creates public pastes with the server’s default expiry. Use the MicroBin web form to choose encryption or another expiry.
+- [SFTP](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:3f6cac34-57d7-48d2-bf63-68414e75f391) uses Paramiko with preverified host keys and creates files exclusively. Choose another destination or use OpenSSH sftp to replace a file.
