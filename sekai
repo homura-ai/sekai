@@ -305,6 +305,18 @@ def main():
     receive.add_argument("magnet")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    matrix = backends.add_parser("matrix", help="exchange Matrix room attachments")
+    matrix.add_argument("--session", required=True, help="directory with credentials.json and store/")
+    matrix.add_argument("--room", required=True, help="joined Matrix room ID")
+    actions = matrix.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="attach a file and print its event ID")
+    send.add_argument("path", help="local file")
+    send.add_argument("--allow-unverified", action="store_true",
+                      help="allow unverified devices and remember them in this session")
+    receive = actions.add_parser("receive", help="save an attachment by event ID")
+    receive.add_argument("event")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     tus = backends.add_parser("tus", help="upload a file with tus 1.0")
     actions = tus.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="create an upload and print its resume URL")
@@ -356,6 +368,9 @@ def main():
     if args.backend == "bittorrent":
         from bittorrent_transfer import run
         return run(args, bt)
+    if args.backend == "matrix":
+        from matrix_transfer import run
+        return run(args, matrix)
     if args.backend == "tus":
         from tus_transfer import run
         return run(args, tus)
