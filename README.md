@@ -657,6 +657,27 @@ Each transfer creates one new file in an existing directory. Relative remote
 paths start in the server's login directory. An interrupted upload may leave
 a partial file on the server.
 
+## BitTorrent
+
+Install the [libtorrent 2 Python bindings](https://libtorrent.org/python_binding.html)
+(`python3 -m pip install libtorrent`). Use a tracker both peers can reach.
+
+```sh
+./sekai bittorrent seed photo.jpg --tracker https://tracker.example/announce --torrent photo.torrent
+./sekai bittorrent download photo.torrent --out received.jpg
+```
+
+Wait for “Seeding”, then send the new `.torrent` file to the other peer.
+Open it in a native client such as aria2 or run the download command there.
+Keep the source unchanged until you stop seeding with Ctrl+C. At least one
+peer must accept incoming connections. Sekai disables automatic port mapping.
+
+Use trusted, tracker-backed single-file torrents with v1 hashes. Sekai
+creates private torrents, uses tracker discovery, and uploads pieces while
+downloading. It checks every SHA-1 piece hash before linking the verified
+file into place. Both output paths must be new. Downloads require a
+filesystem with hard link support.
+
 ## Bluetooth OBEX
 
 On Linux, install BlueZ with [obexd](https://bluez.readthedocs.io/en/latest/obex-api/),

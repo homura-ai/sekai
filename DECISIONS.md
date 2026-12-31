@@ -26,4 +26,5 @@
 - [tus](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:7c181c4e-82cb-4f8e-abc7-dfb57ce606fc) uses an explicit resume URL without saving local state. Use `send` to start over.
 - [MicroBin](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:d9a6bccd-015e-411b-8ffc-9abfb3835483) creates public pastes with the server’s default expiry. Use the MicroBin web form to choose encryption or another expiry.
 - [SFTP](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:3f6cac34-57d7-48d2-bf63-68414e75f391) uses Paramiko with preverified host keys and creates files exclusively. Choose another destination or use OpenSSH sftp to replace a file.
+- [BitTorrent](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:9fb902b1-b7d3-4d30-bd44-0d06cab19e1c) uses private v1 torrents with tracker discovery. Use a native client directly for public DHT discovery or multi-file torrents.
 - [Sekai Bluetooth OBEX](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:5d6c7063-aad7-41e0-a2e8-db31a51d401c) accepts one push from the specified address into a new file. Stop with Ctrl+C and restart with a different `--from` or `--out` to change it.

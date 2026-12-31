@@ -257,6 +257,16 @@ def main():
     offer.add_argument("--to", required=True, help="full paired device ID")
     offer.add_argument("folder", help="existing directory")
 
+    bt = backends.add_parser("bittorrent", help="transfer a file with native BitTorrent peers")
+    actions = bt.add_subparsers(dest="action", required=True)
+    seed = actions.add_parser("seed", help="create a v1 torrent and seed until Ctrl+C")
+    seed.add_argument("path", help="file to share")
+    seed.add_argument("--tracker", required=True, help="tracker announce URL")
+    seed.add_argument("--torrent", required=True, help="new .torrent file")
+    download = actions.add_parser("download", help="download and verify a single-file v1 torrent")
+    download.add_argument("torrent")
+    download.add_argument("--out", required=True, help="new destination file")
+
     torrent = backends.add_parser("webtorrent", help="transfer a file between WebTorrent browser peers")
     actions = torrent.add_subparsers(dest="action", required=True)
     seed = actions.add_parser("seed", help="print a magnet link and seed until Ctrl+C")
@@ -303,6 +313,9 @@ def main():
 
     args = parser.parse_args()
 
+    if args.backend == "bittorrent":
+        from bittorrent_transfer import run
+        return run(args, bt)
     if args.backend == "tus":
         from tus_transfer import run
         return run(args, tus)
