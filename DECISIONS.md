@@ -17,3 +17,4 @@
 - [copyparty](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:9b2a311a-b3e4-406b-8c41-8802863d98af) reads the completed upload back for byte comparison. Run `u2c` directly to skip the extra download.
 - [Syncthing](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:70d54f75-d50e-492f-b807-8cde44be2a42) uses persistent send-only shares so remote edits cannot overwrite the source. Uncheck the peer in the folder’s Sharing settings to stop sharing.
 - [WebTorrent](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:96218506-99f2-4440-b2f3-b70f93217872) uses the upstream public trackers by default. Pass `--tracker` to seed through a specific WebSocket tracker instead.
+- [Piping Server](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:565fbad9-74b8-46b8-9b8d-f49c2fea3d91) takes a full shared URL. Change the host in both commands to switch relays.

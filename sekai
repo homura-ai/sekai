@@ -199,7 +199,20 @@ def main():
     receive.add_argument("magnet")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    piping = backends.add_parser("piping", help="stream a file through Piping Server")
+    actions = piping.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="stream a file to an HTTP receiver")
+    send.add_argument("url", help="Piping Server URL including the shared path")
+    send.add_argument("path", help="local file")
+    receive = actions.add_parser("receive", help="save a stream from an HTTP sender")
+    receive.add_argument("url", help="Piping Server URL including the shared path")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     args = parser.parse_args()
+
+    if args.backend == "piping":
+        from piping_transfer import run
+        return run(args, piping)
 
     if args.backend == "syncthing":
         from syncthing_transfer import run
