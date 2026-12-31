@@ -469,3 +469,26 @@ download the file. Receiving also shares pieces and buffers the file in memory.
 
 Run `node --test tests/webtorrent.mjs` for a two-way browser transfer
 against upstream WebTorrent with a loopback tracker.
+
+## Piping Server
+
+Use the same [Piping Server](https://github.com/nwtgck/piping-server) URL
+on both devices. Either side can start first. To send from sekai, run the
+first command on the sender and the second on the receiver.
+
+```sh
+./sekai piping send https://relay.example/random-path photo.jpg
+curl -f https://relay.example/random-path -o copy.jpg
+```
+
+To receive in sekai, choose a new output filename. Existing files are
+left untouched.
+
+```sh
+./sekai piping receive https://relay.example/another-path --out copy.jpg
+curl -fT photo.jpg https://relay.example/another-path
+```
+
+Replace the example URLs with a trusted server and a fresh, unpredictable
+path for each transfer. Share the URL privately. Anyone with the URL can
+join first, and the relay can read the file even over HTTPS.
