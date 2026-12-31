@@ -1,0 +1,1 @@
+- [LocalSend](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:1b79151d-e411-4925-abde-8682f620feb7) uses lsq with a temporary identity so Sekai stores no device key. Remove `--ephemeral` to reuse lsq’s saved identity.

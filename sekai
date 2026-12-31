@@ -7,7 +7,7 @@ import os
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    backends = parser.add_subparsers(required=True)
+    backends = parser.add_subparsers(dest="backend", required=True)
     akesi = backends.add_parser("akesi", help="transfer with Akesi or stock croc")
     akesi.add_argument("--relay", help="use a specific relay (host:port)")
     actions = akesi.add_subparsers(dest="action", required=True)
@@ -20,8 +20,38 @@ def main():
     receive = actions.add_parser("receive", help="enter an Akesi or croc code when prompted")
     receive.add_argument("--out", help="destination directory")
     receive.add_argument("--yes", action="store_true", help="accept all prompts automatically")
+
+    local = backends.add_parser("localsend", help="transfer with LocalSend peers")
+    actions = local.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list nearby devices")
+    send = actions.add_parser("send", help="send files or folders")
+    send.add_argument("--to", required=True, help="device alias or IP[:port]")
+    send.add_argument("paths", nargs="+")
+    receive = actions.add_parser("receive", help="listen for incoming transfers")
+    receive.add_argument("--out", default=".", help="destination directory")
+    receive.add_argument("--yes", action="store_true", help="accept all transfers automatically")
     args = parser.parse_args()
 
+    if args.backend == "localsend":
+        command = ["lsq", "--ephemeral"]
+        if args.action == "discover":
+            command.append("list")
+        elif args.action == "send":
+            command.extend(["send", f"--to={args.to}", "--", *args.paths])
+        else:
+            command.extend(["receive", f"--dest={args.out}"])
+            if args.yes:
+                command.append("--yes")
+    else:
+        command = akesi_command(args)
+
+    try:
+        os.execvp(command[0], command)
+    except OSError as error:
+        parser.exit(1, f"Cannot run {command[0]}: {error}. Install {command[0]} on PATH.\n")
+
+
+def akesi_command(args):
     command = ["akesi", "--ignore-stdin"]
     if args.relay:
         command.extend(["--relay", args.relay])
@@ -38,11 +68,7 @@ def main():
             command.extend(["--out", args.out])
         if args.yes:
             command.append("--yes")
-
-    try:
-        os.execvp("akesi", command)
-    except OSError as error:
-        parser.exit(1, f"Cannot run akesi: {error}. Install Akesi on PATH.\n")
+    return command
 
 
 if __name__ == "__main__":

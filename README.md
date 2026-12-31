@@ -1,10 +1,13 @@
 # sekai
 
-sekai is a command-line file transfer app. Its Akesi integration runs the
+sekai is a command-line file transfer app. Install Python 3.7 or newer and
+run from this checkout with the CLI for your chosen integration on PATH.
+
+## Akesi
+
+The Akesi integration runs the
 standalone [Akesi CLI](https://github.com/homura-ai/akesi/releases) for
 transfers with Akesi and stock [croc](https://github.com/schollz/croc) peers.
-
-Install Python 3.7 or newer and put `akesi` on your PATH. Run from this checkout.
 
 ```sh
 ./sekai akesi send photo.jpg "trip notes"
@@ -18,7 +21,32 @@ the prompt and confirm the transfer. The destination defaults to the current
 directory. For a private relay, put `--relay host:port` between `akesi` and
 `send` or `receive` and configure the peer to use the same relay.
 
-## Interoperability test
+## LocalSend
+
+Put [lsq 0.1.0](https://github.com/AlexDevFlow/lsq/releases/tag/v0.1.0)
+on PATH. Start the receiver on one device, then discover it and send from
+another device on the same network.
+
+```sh
+./sekai localsend receive --out Downloads
+```
+
+```sh
+./sekai localsend discover
+./sekai localsend send --to "Blue Fox" photo.jpg "trip notes"
+```
+
+Use the receiver's alias or an IP address with an optional port. Each
+command uses a temporary identity. The receiver prompts before accepting
+transfers and saves to the current directory by default. Stop it with
+Ctrl+C. Use `--yes` only on a trusted network to accept all incoming files.
+
+## Interoperability tests
+
+With `lsq` and [ZapSend 0.1.0](https://github.com/Urdemonlord/zapsend/releases/tag/v0.1.0)
+on PATH, run `bash tests/localsend.sh` on Linux with unprivileged user and
+network namespaces, `ip` and GNU `timeout`. It discovers ZapSend on an
+isolated network and compares files transferred in both directions.
 
 With both `akesi` and upstream `croc` on PATH, run `bash tests/akesi.sh` on
 Linux. It starts a loopback relay on ports 29109–29113, transfers a folder

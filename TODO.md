@@ -6,7 +6,7 @@
 
 ## Transfer interoperability
 
-- [ ] [LocalSend](https://github.com/localsend/protocol) — Discover nearby devices and exchange files over the local network.
+- [x] [LocalSend](https://github.com/localsend/protocol) — Discover nearby devices and exchange files over the local network.
 - [ ] [Magic Wormhole](https://github.com/magic-wormhole/magic-wormhole) — Send and receive by code. Test the original CLI, Warp, Wormhole File Transfer, and Wormhole William on Android.
 - [ ] [Quick Share](https://github.com/grishka/NearDrop) — Exchange files with nearby Android devices through the system share menu.
 - [ ] [Taildrop](https://tailscale.com/taildrop) — Transfer files between a user's own Tailscale devices.
