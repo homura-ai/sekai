@@ -1,2 +1,3 @@
 - [LocalSend](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:1b79151d-e411-4925-abde-8682f620feb7) uses lsq with a temporary identity so Sekai stores no device key. Remove `--ephemeral` to reuse lsq’s saved identity.
 - [Taildrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:8ad6b036-700d-4cc6-aaab-92778be1ebd9) collects pending files immediately. Use `receive --wait` to wait for new files when the inbox is empty.
+- [Quick Share](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:29a5a4de-d460-461a-81ff-840202551081) uses quickshare-cli v2.0.1 with default settings so saved auto-accept preferences cannot bypass consent. Remove the `--config` argument and its value to inherit the client’s settings.
