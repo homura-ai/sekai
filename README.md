@@ -423,3 +423,27 @@ While the server retains the partial upload, u2c sends only missing chunks.
 Sekai downloads the completed file once and compares it byte for byte
 before printing its verified URL. A failed check leaves the upload on
 the server.
+
+## Syncthing
+
+Run [Syncthing](https://syncthing.net/) locally on both devices and pair
+them first. Set `SYNCTHING_API_KEY` in the environment to the sender's
+GUI API key (Settings → General). Use the receiver's full device ID.
+
+```sh
+./sekai syncthing offer --to "$DEVICE_ID" "trip notes"
+```
+
+Sekai talks to the local HTTP GUI at 127.0.0.1 on port 8384. For another
+port, put `--port PORT` before `offer`. Accept the offer on the receiver,
+choose a destination and wait for Syncthing to report **Up to Date**.
+The command confirms the local offer only.
+
+The folder stays shared. Local edits and deletions propagate to the receiver.
+Sekai reuses an active send-only folder with an absolute path and preserves
+its other recipients.
+For a folder in another mode, manage sharing in Syncthing directly. To stop
+sharing, uncheck the device under Edit Folder → Sharing.
+
+Run `python3 tests/syncthing.py` with Syncthing v2 on PATH to verify an
+offer and file updates between two temporary local instances.
