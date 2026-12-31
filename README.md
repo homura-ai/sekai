@@ -726,3 +726,27 @@ slashes or backslashes. Wildcards, double quotes, colons, semicolons and
 parent directory components are unsupported. Both destinations must be new.
 Uploads need permission to create and rename files in the target directory.
 An interrupted upload can leave a temporary `.sekai-*` file there.
+
+## IPFS
+
+Install [Kubo](https://docs.ipfs.tech/install/command-line/) on both devices.
+Run `ipfs init` once for each new repository and keep `ipfs daemon` running
+on each device. Use the same `IPFS_PATH` as the local daemon.
+
+```sh
+./sekai ipfs send photo.jpg
+./sekai ipfs receive CID --out copy.jpg
+```
+
+Send adds and pins one file. On the second node, replace `CID` with the
+printed content identifier and choose a new output filename. Keep the sender
+online until the download finishes. If discovery fails, run
+`ipfs swarm connect ADDRESS` on the receiver using a reachable address
+ending in the peer ID from the sender’s `ipfs id`.
+
+Anyone who has the CID and can reach a provider can read the file. Encrypt
+private files before sending. Use `ipfs pin rm CID` to release the sender’s
+pin. Other nodes may retain copies.
+
+Run `tests/ipfs.sh` with Kubo on PATH to check both directions against the
+stock CLI using two temporary loopback nodes. Tested with Kubo 0.43.2.
