@@ -599,6 +599,22 @@ in a browser. Links expire after one day by default. With `--downloads`,
 the link expires as soon as either limit is reached. The example permits
 one download within three days.
 
+## tus
+
+Use a [tus 1.0](https://tus.io/protocols/resumable-upload) creation endpoint
+that returns a same-origin upload URL. No extra client is required.
+
+```sh
+./sekai tus send https://uploads.example.org/files/ video.mp4
+./sekai tus resume https://uploads.example.org/files/abc123 video.mp4
+```
+
+Save the private URL printed by `send` before the first chunk. After an
+interruption, use that URL with `resume` and the same unchanged file.
+Sekai checks the upload length, seeks to the server’s offset and confirms
+the final offset with HEAD. Those checks cannot detect a different file
+of the same length. Start a new upload with `send` if the file changed.
+
 ## MicroBin
 
 Install `python3 -m pip install requests requests-toolbelt` to send to a
