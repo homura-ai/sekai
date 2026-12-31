@@ -372,3 +372,17 @@ instance.
 Share the entire printed link privately. The part after `#` contains the
 decryption key. Either endpoint can use stock ffsend. Choose a new filename
 for `--out`. To test both directions, run `tests/send.sh https://send.example.org`.
+
+## FilePizza
+
+Put the [FilePizza v2.0.2 CLI](https://github.com/kern/filepizza/releases/tag/v2.0.2)
+on PATH. Ask the sender to keep their browser tab open and use the short or
+long download link they share.
+
+```sh
+./sekai filepizza receive https://file.pizza/download/abcd1234 --out Downloads
+```
+
+The CLI receives all offered files over WebRTC into the current directory
+or the directory given with `--out`. It refuses to overwrite existing files.
+For a protected transfer, set `FILEPIZZA_PASSWORD` for this command.
