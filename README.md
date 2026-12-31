@@ -678,6 +678,33 @@ downloading. It checks every SHA-1 piece hash before linking the verified
 file into place. Both output paths must be new. Downloads require a
 filesystem with hard link support.
 
+## Bluetooth OBEX
+
+On Linux, install BlueZ with [obexd](https://bluez.readthedocs.io/en/latest/obex-api/),
+dbus-python and PyGObject. Run sekai in your desktop D-Bus session. Pair the
+devices in Bluetooth settings and look up the other device’s Bluetooth address
+with `bluetoothctl devices Paired`. Both devices must support Object Push.
+
+```sh
+./sekai obex send --to 12:34:56:78:9A:BC photo.jpg
+./sekai obex receive --from 12:34:56:78:9A:BC --out Downloads/photo.jpg
+```
+
+Sending discovers the service automatically. Use `--channel N` if you know the
+peer’s RFCOMM channel. Approve the transfer on the receiving device if prompted.
+
+Start `receive` before sending from the other device. It automatically accepts
+one push from the specified address, ignores the proposed filename and exits.
+Use Ctrl+C to stop waiting. Use a new path in an existing directory. If saving
+a completed transfer fails, sekai prints its recovery path in the obexd cache.
+Only one OBEX agent can register at a time. If registration fails because an
+agent already exists, quit the desktop Bluetooth file receiver first.
+
+Run `python3 tests/obex.py` with a C compiler and `dbus-run-session`. Set
+`OBEXD` if the daemon is outside `/usr/libexec/bluetooth/obexd`. The test uses
+the BlueZ Object Push client and server on a private bus with a socket pair
+standing in for RFCOMM. Pairing and service discovery require Bluetooth hardware.
+
 ## SMB
 
 Install Samba’s [smbclient](https://www.samba.org/samba/docs/current/man-html/smbclient.1.html)

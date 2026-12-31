@@ -38,7 +38,7 @@
 
 - [x] [SFTP](https://man.openbsd.org/sftp) — Verify the host key and exchange files with an OpenSSH server.
 - [x] [SMB](https://www.samba.org/samba/docs/current/man-html/smbclient.1.html) — Browse shares and test uploads and downloads with Samba and Windows.
-- [ ] [Bluetooth OBEX](https://bluez.readthedocs.io/en/latest/obex-api/) — Send and accept Object Push transfers between nearby devices.
+- [x] [Bluetooth OBEX](https://bluez.readthedocs.io/en/latest/obex-api/) — Send and accept Object Push transfers between nearby devices.
 - [x] [BitTorrent](https://www.bittorrent.org/beps/bep_0003.html) — Seed and download a torrent with a native desktop peer and verify piece hashes.
 - [ ] [IPFS](https://docs.ipfs.tech/reference/kubo/rpc/) — Add a file with Kubo and retrieve it by content identifier from a second node.
 - [ ] [Matrix](https://spec.matrix.org/latest/client-server-api/) — Exchange file attachments with a Matrix client in both encrypted and unencrypted rooms.
