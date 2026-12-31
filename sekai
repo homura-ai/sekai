@@ -135,6 +135,14 @@ def main():
     receive.add_argument("--out", default=".", help="existing destination directory")
     receive.add_argument("--yes", action="store_true", help="accept the first offer automatically")
 
+    warp = backends.add_parser("warpinator", help="transfer with Linux Mint Warpinator")
+    actions = warp.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list online peers in the desktop client")
+    send = actions.add_parser("send", help="offer files through the desktop client")
+    send.add_argument("--to", required=True, help="peer ID from discover")
+    send.add_argument("paths", nargs="+")
+    actions.add_parser("receive", help="open Warpinator to receive files using its settings")
+
     kde = backends.add_parser("kdeconnect", help="transfer with paired KDE Connect devices")
     actions = kde.add_subparsers(dest="action", required=True)
     actions.add_parser("discover", help="list paired and reachable devices")
@@ -263,7 +271,12 @@ def main():
         from snapdrop import run
         return run(args, snap)
 
-    if args.backend == "webtorrent":
+    if args.backend == "warpinator":
+        if args.action != "receive":
+            from warpinator_transfer import run
+            return run(args, warp)
+        command = ["warpinator"]
+    elif args.backend == "webtorrent":
         script = os.path.join(os.path.dirname(os.path.realpath(__file__)), "webtorrent.mjs")
         if args.action == "seed":
             if not os.path.isfile(args.path) or not os.path.getsize(args.path):

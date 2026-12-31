@@ -299,6 +299,35 @@ Run `python3 tests/pairdrop.py http://localhost:29681/` with a dedicated
 PairDrop site at that address. The test creates a room and compares files
 in both directions with the stock browser client.
 
+## Warpinator
+
+Install the native [Linux Mint Warpinator](https://github.com/linuxmint/warpinator)
+client (tested with 2.0.10) and PyGObject with Gio. Use the same group code
+on both devices on the local network. Run this on either device to open the
+desktop client and leave it running.
+
+```sh
+./sekai warpinator receive
+```
+
+Accept incoming offers in Warpinator. Its Preferences control whether to
+ask for approval and where files are saved. Quit Warpinator to stop receiving.
+
+From another terminal in the same desktop session, list online peers and
+use the ID in the first column to send files.
+
+```sh
+./sekai warpinator discover
+./sekai warpinator send --to PEER_ID photo.jpg "trip notes.txt"
+```
+
+Send files with distinct names in each batch. The command returns when it
+submits the request. Check progress and completion in Warpinator.
+
+Run `bash tests/warpinator.sh` with GTK 3’s `broadwayd`, D-Bus, iproute2,
+util-linux and unprivileged user and network namespaces to compare files
+transferred both ways between two isolated clients.
+
 ## KDE Connect
 
 On Linux, install [KDE Connect](https://userbase.kde.org/KDEConnect)
