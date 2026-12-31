@@ -58,7 +58,38 @@ directory (default current directory). Add `--wait` to wait if the inbox
 is empty. Name conflicts stay in the inbox. To select a specific daemon,
 put `--socket PATH` between `taildrop` and the action.
 
+## Quick Share
+
+On Linux, put the `quickshare` binary from
+[amitpadhan525/quickshare-cli v2.0.1](https://github.com/amitpadhan525/quickshare-cli/releases/tag/v2.0.1)
+on PATH. Connect both devices to the same Wi-Fi network with multicast DNS
+enabled. To send from Android, start the receiver, select files on the phone,
+then choose **Share → Quick Share → Sekai**. Compare the PINs before accepting.
+
+```sh
+./sekai quickshare receive --name Sekai --out Downloads
+```
+
+The destination defaults to the current directory. Stop with Ctrl+C.
+Sekai ignores saved client settings. Use `--yes` only if you trust all nearby
+devices, including Bluetooth senders outside your Wi-Fi network. This option
+accepts every incoming transfer automatically.
+
+To send to Android, open Quick Share on the phone and make it visible to
+everyone temporarily. Use the discovered name or endpoint ID and accept
+on the phone.
+
+```sh
+./sekai quickshare discover
+./sekai quickshare send --to "Pixel 8" photo.jpg "trip notes.txt"
+```
+
 ## Interoperability tests
+
+With the Quick Share binary above on PATH, run `bash tests/quickshare.sh`
+on Linux with unprivileged user and network namespaces, util-linux, iproute2
+and GNU coreutils. It discovers a standalone Quick Share client and compares
+files transferred in both directions across an isolated virtual network.
 
 Run `bash tests/taildrop.sh` on Linux with Tailscale, Go 1.27.1 or newer,
 `ip`, GNU `timeout` and unprivileged user and network namespaces. It builds

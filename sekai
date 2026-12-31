@@ -41,9 +41,31 @@ def main():
     receive = actions.add_parser("receive", help="move inbox files into a directory")
     receive.add_argument("--out", default=".", help="existing destination directory")
     receive.add_argument("--wait", action="store_true", help="wait if the inbox is empty")
+
+    quick = backends.add_parser("quickshare", help="transfer with Android Quick Share")
+    actions = quick.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list nearby devices")
+    send = actions.add_parser("send", help="send files to a nearby device")
+    send.add_argument("--to", required=True, help="device name or endpoint ID")
+    send.add_argument("paths", nargs="+")
+    receive = actions.add_parser("receive", help="listen for incoming transfers")
+    receive.add_argument("--out", default=".", help="destination directory")
+    receive.add_argument("--name", help="device name shown in Quick Share")
+    receive.add_argument("--yes", action="store_true", help="accept all transfers automatically")
     args = parser.parse_args()
 
-    if args.backend == "localsend":
+    if args.backend == "quickshare":
+        # A saved auto_accept setting would bypass consent without --yes.
+        command = ["quickshare", "--config", os.devnull, args.action]
+        if args.action == "send":
+            command.extend([f"--to={args.to}", "--", *args.paths])
+        elif args.action == "receive":
+            command.append(f"--dir={os.path.abspath(args.out)}")
+            if args.name:
+                command.append(f"--name={args.name}")
+            if args.yes:
+                command.append("--auto-accept")
+    elif args.backend == "localsend":
         command = ["lsq", "--ephemeral"]
         if args.action == "discover":
             command.append("list")
