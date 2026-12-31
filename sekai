@@ -190,6 +190,15 @@ def main():
     offer.add_argument("--to", required=True, help="full paired device ID")
     offer.add_argument("folder", help="existing directory")
 
+    torrent = backends.add_parser("webtorrent", help="transfer a file between WebTorrent browser peers")
+    actions = torrent.add_subparsers(dest="action", required=True)
+    seed = actions.add_parser("seed", help="print a magnet link and seed until Ctrl+C")
+    seed.add_argument("path")
+    seed.add_argument("--tracker", help="use this WebSocket tracker instead of public defaults")
+    receive = actions.add_parser("receive", help="download a single-file magnet")
+    receive.add_argument("magnet")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     args = parser.parse_args()
 
     if args.backend == "syncthing":
@@ -224,7 +233,18 @@ def main():
         from snapdrop import run
         return run(args, snap)
 
-    if args.backend == "send":
+    if args.backend == "webtorrent":
+        script = os.path.join(os.path.dirname(os.path.realpath(__file__)), "webtorrent.mjs")
+        if args.action == "seed":
+            if not os.path.isfile(args.path) or not os.path.getsize(args.path):
+                seed.error("provide a nonempty file")
+            command = ["node", script, "seed", args.path, args.tracker or ""]
+        else:
+            if os.path.lexists(args.out) or not os.path.isdir(os.path.dirname(args.out) or "."):
+                receive.error("--out must be a new file in an existing directory")
+            command = ["node", script, "receive", args.magnet, args.out]
+
+    elif args.backend == "send":
         command = ["ffsend", args.action]
         if args.action == "upload":
             command.extend(["--quiet", f"--host={args.host}", "--", args.path])
