@@ -546,3 +546,23 @@ at the shared folder. For a single shared file, download `.` instead.
 
 Choose a new filename on either end. Uploads need create permission and
 work with file drops. Downloads need read permission.
+
+## Dufs
+
+Use the folder URL of a [Dufs](https://github.com/sigoden/dufs) share.
+Listing uses WebDAV PROPFIND and marks directories with a trailing slash.
+Give remote paths relative to the share, with spaces and other characters
+as they appear in the listing.
+
+```sh
+./sekai dufs http://localhost:5000/ list
+./sekai dufs http://localhost:5000/ list "trip notes"
+./sekai dufs http://localhost:5000/ upload map.png "trip notes/map.png"
+./sekai dufs http://localhost:5000/ download "trip notes/map.png" --out copy.png
+```
+
+For a protected share, set `DUFS_PASSWORD` and insert `--user alice` before
+the action. Use HTTPS for passwords outside localhost. Uploads require
+write access and `--allow-upload` on the server. Sekai sends HTTP PUT with
+`If-None-Match: *` to request creation only (verified with Dufs 0.49.0).
+Downloads use HTTP GET and require a new local filename.
