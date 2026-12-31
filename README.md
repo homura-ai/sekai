@@ -213,3 +213,23 @@ defaults to the current directory. Existing files are never overwritten.
 
 To test both directions with a separate Chromium peer, run
 `python3 tests/sharedrop.py "$room"` in a fresh private invitation room.
+
+## Portal
+
+Put [Portal v1.2.3](https://github.com/SpatiumPortae/portal/releases/tag/v1.2.3)
+on PATH. Share the printed code privately and leave the sender running.
+Either peer can use the stock Portal CLI.
+
+```sh
+./sekai portal send photo.jpg "trip notes"
+./sekai portal receive --out Downloads 1-void-proton-constellation
+```
+
+Replace the example code with the sender's code. Receive saves to the
+current directory or an existing `--out` directory. Enter `n` at an
+overwrite prompt to keep the existing file.
+
+For a private relay, put `--relay host:port` between `portal` and the
+action and use the same relay on both peers. To test both directions,
+run `portal serve --port 8080` in one terminal and
+`tests/portal.sh 127.0.0.1:8080` in another.

@@ -14,7 +14,7 @@
 - [x] [Snapdrop](https://github.com/RobinLinus/snapdrop) — Discover and exchange files with Snapdrop browser peers.
 - [x] [ShareDrop](https://github.com/ShareDropio/sharedrop) — Join ShareDrop rooms and exchange files with browser peers.
 - [ ] [AirDrop via OpenDrop](https://github.com/seemoo-lab/opendrop) — Experiment with discovery and transfers on compatible hardware.
-- [ ] [Portal](https://github.com/SpatiumPortae/portal) — Generate and accept transfer codes compatible with the Portal CLI.
+- [x] [Portal](https://github.com/SpatiumPortae/portal) — Generate and accept transfer codes compatible with the Portal CLI.
 - [ ] [PairDrop](https://github.com/schlagmichdoch/PairDrop) — Join a temporary room and exchange files with browser peers.
 - [ ] [LANDrop](https://github.com/LANDrop/LANDrop) — Discover LAN peers and test transfers in both directions with desktop and mobile clients.
 - [ ] [KDE Connect](https://userbase.kde.org/KDEConnect) — Send files to paired devices and accept incoming shares.
