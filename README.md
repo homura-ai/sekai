@@ -330,7 +330,8 @@ on PATH as `landrop-cli`. Open LANDrop v2 on the other device on the same LAN.
 ./sekai landrop receive --name Sekai --out Downloads
 ```
 
-Send to one device by name, public key or `host:port`. If multicast discovery
+Folder sends reject nested symbolic links. Send to one device by name,
+public key or `host:port`. If multicast discovery
 is blocked or the name contains a comma, use the address and listening port.
 To send from the phone, select files and tap the receiver's icon.
 

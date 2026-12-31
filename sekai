@@ -215,6 +215,14 @@ def main():
         if args.action == "send":
             if not args.to.strip() or "," in args.to:
                 landrop.error("--to requires one device (no commas)")
+            # landrop-cli follows symlinks during recursive sends.
+            for path in args.paths:
+                if os.path.isdir(path):
+                    for root, dirs, files in os.walk(path, onerror=lambda e: landrop.error(str(e))):
+                        for name in dirs + files:
+                            entry = os.path.join(root, name)
+                            if os.path.islink(entry):
+                                landrop.error(f"folder contains a symbolic link: {entry}")
             command.extend([f"--to={args.to}", "--", *args.paths])
         elif args.action == "receive":
             command.append(f"--dir={args.out}")

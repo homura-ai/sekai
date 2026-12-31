@@ -25,14 +25,22 @@ mkdir peer received
 head -c 300000 /dev/urandom >"binary data"
 echo hello >-note.txt
 
+mkdir -p folder/nested
+ln -s ../../-note.txt folder/nested/link
+if "$sekai" landrop send --to Desktop folder 2>error; then exit 1; fi
+grep -F 'symbolic link: folder/nested/link' error
+unlink folder/nested/link
+echo inside >folder/nested/file
+
 timeout 25 "${peer[@]}" receive --name Desktop --dir peer --yes --once &
 receiver=$!
 timeout 10 "$sekai" landrop discover | grep Desktop
-timeout 15 "$sekai" landrop send --to Desktop -- "binary data" -note.txt
+timeout 15 "$sekai" landrop send --to Desktop -- "binary data" -note.txt folder
 wait "$receiver"
 unset receiver
 cmp "binary data" "peer/binary data"
 cmp ./-note.txt peer/-note.txt
+cmp folder/nested/file peer/folder/nested/file
 
 "$sekai" landrop receive --name Sekai --out received --yes &
 receiver=$!
