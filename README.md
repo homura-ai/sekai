@@ -372,3 +372,23 @@ instance.
 Share the entire printed link privately. The part after `#` contains the
 decryption key. Either endpoint can use stock ffsend. Choose a new filename
 for `--out`. To test both directions, run `tests/send.sh https://send.example.org`.
+
+## qrcp
+
+Install `python3 -m pip install requests requests-toolbelt Pillow zxing-cpp`
+in Sekai’s Python environment. On another device on the same trusted Wi-Fi
+network, run [qrcp 0.12.0](https://github.com/claudiodangelis/qrcp/releases/tag/v0.12.0).
+Save a photo or screenshot of its QR code on the Sekai device, or pass
+the printed URL in place of the image.
+
+```sh
+# Peer runs qrcp send photo.jpg
+./sekai qrcp download send.png --out photo.jpg
+
+# Peer runs qrcp receive
+./sekai qrcp upload receive.png photo.jpg "trip notes.txt"
+```
+
+Choose a new output filename. Multiple files or directories arrive as a
+single ZIP. Only scan codes from a trusted peer. The code determines where
+uploads go, and qrcp uses unencrypted HTTP by default.

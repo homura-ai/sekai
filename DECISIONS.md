@@ -12,3 +12,4 @@
 - [LANDrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:da0df7eb-3ce6-4302-92b6-9e42f5acc770) shares the OpenLandrop CLI identity and trusted senders. Set `LANDROP_CLI_CONFIG_DIR` to a separate directory for an independent identity and trust list.
 - [OnionShare](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:e82efd21-d51e-4f76-8a40-75588dbd2d0f) uses local Tor on port 9050 and saves to a new file chosen with `--out`. Change `--socks-port` to switch Tor instances or `--out` to choose another filename.
 - [Send](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:c01e4c29-0ef4-405d-93f7-0f332bd2eaa0) requires an explicit upload host to avoid ffsend’s public default. Change `--host` to switch instances.
+- [qrcp](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:3989c4dd-58c3-47cc-80d8-e97537ab76ed) scans a saved QR image without camera access. Pass the URL printed by qrcp to skip image decoding.
