@@ -318,3 +318,23 @@ KDE Connect automatically accepts files from paired devices into its
 configured folder (usually Downloads). The receive command prints the
 sender ID and local file URL as each file arrives. Ctrl+C stops reporting.
 To stop accepting files, disable the Share plugin for that device.
+
+## LANDrop
+
+Put the matching [OpenLandrop-Cli v1.0.2 release](https://github.com/M0rt1s0114/OpenLandrop-Cli/releases/tag/v1.0.2)
+on PATH as `landrop-cli`. Open LANDrop v2 on the other device on the same LAN.
+
+```sh
+./sekai landrop discover
+./sekai landrop send --to "My phone" photo.jpg "trip notes"
+./sekai landrop receive --name Sekai --out Downloads
+```
+
+Send to one device by name, public key or `host:port`. If multicast discovery
+is blocked or the name contains a comma, use the address and listening port.
+To send from the phone, select files and tap the receiver's icon.
+
+Compare the six-digit codes before accepting. Sekai uses the CLI's saved
+identity and trust list. Trusted senders are accepted automatically. Others
+require confirmation in a terminal unless you use `--yes`, which accepts
+everyone. Receive saves in the current directory by default. Stop with Ctrl+C.
