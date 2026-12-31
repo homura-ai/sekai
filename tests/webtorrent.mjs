@@ -61,9 +61,13 @@ test('exchange files with an upstream WebTorrent browser peer', { timeout: 60000
         torrent => resolve(torrent.magnetURI))
     })
   }, url)
-  const out = join(dir, 'received')
-  const receive = spawn('./sekai', ['webtorrent', 'receive', link, '--out', out], { stdio: 'inherit' })
-  t.after(() => receive.kill())
-  assert.equal((await once(receive, 'exit'))[0], 0)
-  assert.deepEqual(await readFile(out), bytes)
+  // Hybrid magnets can list the v2 topic before the v1 hash.
+  const hybrid = link.replace('magnet:?', 'magnet:?xt=urn:btmh:1220' + 'a'.repeat(64) + '&')
+  for (const [name, magnet] of [['received', link], ['hybrid', hybrid]]) {
+    const out = join(dir, name)
+    const receive = spawn('./sekai', ['webtorrent', 'receive', magnet, '--out', out], { stdio: 'inherit' })
+    t.after(() => receive.kill())
+    assert.equal((await once(receive, 'exit'))[0], 0)
+    assert.deepEqual(await readFile(out), bytes)
+  }
 })

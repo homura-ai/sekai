@@ -15,7 +15,7 @@ async function main() {
     if (option) checkTracker(option)
   } else {
     const link = new URL(source)
-    if (link.protocol !== 'magnet:' || !link.searchParams.get('xt')?.startsWith('urn:btih:')) {
+    if (link.protocol !== 'magnet:' || !link.searchParams.getAll('xt').some(xt => xt.startsWith('urn:btih:'))) {
       throw new Error('Expected a BitTorrent magnet link')
     }
     const trackers = link.searchParams.getAll('tr').filter(t => /^wss?:/i.test(t))
