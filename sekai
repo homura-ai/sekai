@@ -212,6 +212,26 @@ def main():
     upload.add_argument("--days", type=int, default=1, help="days until expiry (default: 1)")
     upload.add_argument("--downloads", type=int, help="expire after this many downloads")
 
+    smb = backends.add_parser("smb", help="browse and transfer files on Samba and Windows shares")
+    smb.add_argument("host", help="server hostname or IP address")
+    smb.add_argument("--port", type=int, default=445)
+    auth = smb.add_mutually_exclusive_group(required=True)
+    auth.add_argument("--auth-file", help="smbclient credentials file")
+    auth.add_argument("--guest", action="store_true", help="connect without a password")
+    actions = smb.add_subparsers(dest="action", required=True)
+    actions.add_parser("shares", help="list available shares")
+    listing = actions.add_parser("list", help="list a directory")
+    listing.add_argument("share")
+    listing.add_argument("remote", nargs="?", help="directory within the share")
+    upload = actions.add_parser("upload", help="create a remote file")
+    upload.add_argument("share")
+    upload.add_argument("path", help="local file")
+    upload.add_argument("remote", help="destination within the share")
+    download = actions.add_parser("download", help="save a remote file")
+    download.add_argument("share")
+    download.add_argument("remote", help="filename within the share")
+    download.add_argument("--out", dest="path", required=True, help="new local file")
+
     sftp = backends.add_parser("sftp", help="transfer files over SSH")
     sftp.add_argument("host", help="server hostname or IP address")
     sftp.add_argument("--port", type=int, default=22)
@@ -299,6 +319,9 @@ def main():
     if args.backend == "microbin":
         from microbin_transfer import run
         return run(args, microbin)
+    if args.backend == "smb":
+        from smb_transfer import run
+        return run(args, smb)
     if args.backend == "sftp":
         from sftp_transfer import run
         return run(args, sftp)

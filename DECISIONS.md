@@ -26,3 +26,4 @@
 - [tus](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:7c181c4e-82cb-4f8e-abc7-dfb57ce606fc) uses an explicit resume URL without saving local state. Use `send` to start over.
 - [MicroBin](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:d9a6bccd-015e-411b-8ffc-9abfb3835483) creates public pastes with the server’s default expiry. Use the MicroBin web form to choose encryption or another expiry.
 - [SFTP](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:3f6cac34-57d7-48d2-bf63-68414e75f391) uses Paramiko with preverified host keys and creates files exclusively. Choose another destination or use OpenSSH sftp to replace a file.
+- [SMB](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:59d15f3b-30a1-4a32-8bb3-83f2dbda8b98) uses Samba’s smbclient and stages uploads before renaming to protect existing files. Use smbclient directly to overwrite a destination.

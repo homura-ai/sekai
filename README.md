@@ -656,3 +656,25 @@ passphrase-protected keys into your agent. SSH config aliases aren't read.
 Each transfer creates one new file in an existing directory. Relative remote
 paths start in the server's login directory. An interrupted upload may leave
 a partial file on the server.
+
+## SMB
+
+Install Samba’s [smbclient](https://www.samba.org/samba/docs/current/man-html/smbclient.1.html)
+on PATH to browse Samba and Windows file servers. Use a private smbclient
+authentication file with `username = alice`, `password = ...` and optionally
+`domain = EXAMPLE` on separate lines. Restrict it to your account (mode 600).
+
+```sh
+./sekai smb files.example.org --auth-file ~/.smbcredentials shares
+./sekai smb files.example.org --auth-file ~/.smbcredentials list Photos
+./sekai smb files.example.org --auth-file ~/.smbcredentials list Photos "summer trip"
+./sekai smb files.example.org --auth-file ~/.smbcredentials upload Photos photo.jpg "summer trip/photo.jpg"
+./sekai smb files.example.org --auth-file ~/.smbcredentials download Photos "summer trip/photo.jpg" --out copy.jpg
+```
+
+Use `--guest` instead of `--auth-file FILE` for guest shares. Set `--port`
+before the action for servers outside port 445. Paths within the share use
+slashes or backslashes. Wildcards, double quotes, colons, semicolons and
+parent directory components are unsupported. Both destinations must be new.
+Uploads need permission to create and rename files in the target directory.
+An interrupted upload can leave a temporary `.sekai-*` file there.
