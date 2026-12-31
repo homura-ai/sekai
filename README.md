@@ -321,8 +321,8 @@ use the ID in the first column to send files.
 ./sekai warpinator send --to PEER_ID photo.jpg "trip notes.txt"
 ```
 
-The send command returns when it submits the request. Check progress and
-completion in Warpinator.
+Send files with distinct names in each batch. The command returns when it
+submits the request. Check progress and completion in Warpinator.
 
 Run `bash tests/warpinator.sh` with GTK 3’s `broadwayd`, D-Bus, iproute2,
 util-linux and unprivileged user and network namespaces to compare files

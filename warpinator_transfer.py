@@ -30,10 +30,15 @@ def run(args, parser):
         if not any(peer["uuid"] == args.to for peer in peers):
             parser.error("Choose an online Warpinator peer ID from discover")
         uris = []
+        names = set()
         for path in args.paths:
             if not os.path.isfile(path) or not os.access(path, os.R_OK):
                 parser.error(f"Not a readable file: {path}")
-            uris.append(Path(path).resolve().as_uri())
+            source = Path(path).resolve()
+            if source.name in names:
+                parser.error(f"Duplicate destination filename: {source.name}")
+            names.add(source.name)
+            uris.append(source.as_uri())
         call("SendFiles", GLib.Variant("(sas)", (args.to, uris)))
         print("Send requested. Check Warpinator for transfer progress.")
     except GLib.Error as error:

@@ -72,6 +72,8 @@ head -c 524289 /dev/urandom > "$work/binary"
 echo 'hello' > "$work/test #1"
 if peer left "$sekai" warpinator send --to missing "$work/binary"; then exit 1; fi
 if peer left "$sekai" warpinator send --to "$right" "$work/missing"; then exit 1; fi
+echo other > "$work/left/binary"
+if peer left "$sekai" warpinator send --to "$right" "$work/binary" "$work/left/binary"; then exit 1; fi
 peer left "$sekai" warpinator send --to "$right" "$work/test #1" "$work/binary"
 for file in 'test #1' binary; do
     eventually cmp -s "$work/$file" "$work/right/inbox/$file"
