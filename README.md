@@ -773,6 +773,27 @@ Slides require export and cannot be downloaded as binary files this way.
 Run `python tests/drive.py` to exercise both commands with Google's client
 against a local Drive v3 HTTP fixture. This test uses no account.
 
+## Box
+
+Install the official Python SDK with `python -m pip install 'boxsdk>=10.22,<11'`.
+Each collaborator sets `BOX_ACCESS_TOKEN` to their own Box access token.
+Use a folder shared with both accounts. The sender needs upload permission
+and the recipient needs download permission.
+
+```sh
+./sekai box send --folder 123456 photo.jpg
+./sekai box receive 789012 --out saved.jpg
+```
+
+Use the number after `/folder/` in the Box folder URL. Send creates a file
+under its local name and prints the file ID to give the recipient. Receive
+requires a new local filename. A Viewer can download the file but cannot
+upload to the folder. Send uses [direct uploads](https://developer.box.com/guides/uploads/direct/).
+For files over 50 MB, Box recommends a client with chunked uploads.
+
+Run `python tests/box.py` to test the SDK against a local Box API fixture
+with editor and viewer permissions. The test needs no account.
+
 ## Matrix
 
 Install [matrix-commander](https://github.com/8go/matrix-commander) and
