@@ -440,7 +440,8 @@ choose a destination and wait for Syncthing to report **Up to Date**.
 The command confirms the local offer only.
 
 The folder stays shared. Local edits and deletions propagate to the receiver.
-Sekai reuses an active send-only folder and preserves its other recipients.
+Sekai reuses an active send-only folder with an absolute path and preserves
+its other recipients.
 For a folder in another mode, manage sharing in Syncthing directly. To stop
 sharing, uncheck the device under Edit Folder → Sharing.
 

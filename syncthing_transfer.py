@@ -48,8 +48,11 @@ def run(args, parser):
             parser.error("choose an active, trusted device")
 
         for folder in config["folders"]:
-            if Path(folder["path"]).expanduser().resolve() != path:
+            configured = Path(folder["path"])
+            if configured.expanduser().resolve() != path:
                 continue
+            if not configured.is_absolute():
+                parser.error("set an absolute folder path in Syncthing before sharing")
             if folder["paused"] or folder["type"] != "sendonly":
                 parser.error("existing folder must be active and send-only")
             folder_id = folder["id"]

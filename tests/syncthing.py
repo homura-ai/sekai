@@ -55,7 +55,7 @@ class Peer:
     def start(self):
         self.process = subprocess.Popen(
             ["syncthing", "serve", "--home", self.home, "--no-browser",
-             "--no-restart", "--no-upgrade"], stdout=subprocess.DEVNULL)
+             "--no-restart", "--no-upgrade"], cwd=self.home, stdout=subprocess.DEVNULL)
 
     def pair(self, peer):
         wait(lambda: self.api("system/ping"))
@@ -93,6 +93,14 @@ def transfer(root, sender, receiver):
                                   "type": "sendonly"})
     subprocess.run(cmd + [receiver.id, existing], env=env, check=True)
     wait(lambda: "existing" in receiver.api("cluster/pending/folders"))
+    # The daemon and Sekai resolve "photos" against different directories.
+    (sender.home / "photos").mkdir()
+    (root / "photos").mkdir()
+    sender.api("config/folders", {"id": "private", "path": "photos", "type": "sendonly"})
+    before = sender.api("config/folders/private")
+    result = subprocess.run(cmd + [receiver.id, "photos"], cwd=root, env=env)
+    assert sender.api("config/folders/private") == before
+    assert result.returncode != 0
     print("Verified pending offer, nested binary transfer and subsequent update.")
 
 
