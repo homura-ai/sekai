@@ -71,7 +71,22 @@ def main():
     receive = actions.add_parser("receive", help="download from a Sendme ticket")
     receive.add_argument("ticket")
     receive.add_argument("--out", help="existing destination directory")
+
+    snap = backends.add_parser("snapdrop", help="transfer with Snapdrop browser peers")
+    snap.add_argument("--server", required=True, help="trusted Snapdrop site URL")
+    actions = snap.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list connected browser peers")
+    send = actions.add_parser("send", help="send files")
+    send.add_argument("--to", required=True, help="peer ID or unique display name")
+    send.add_argument("paths", nargs="+")
+    receive = actions.add_parser("receive", help="listen for incoming files")
+    receive.add_argument("--out", default=".", help="existing destination directory")
+    receive.add_argument("--yes", action="store_true", help="save incoming files automatically")
     args = parser.parse_args()
+
+    if args.backend == "snapdrop":
+        from snapdrop import run
+        return run(args, snap)
 
     if args.backend == "sendme":
         command = ["sendme", args.action]
