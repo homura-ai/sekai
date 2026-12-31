@@ -233,3 +233,39 @@ For a private relay, put `--relay host:port` between `portal` and the
 action and use the same relay on both peers. To test both directions,
 run `portal serve --port 8080` in one terminal and
 `tests/portal.sh 127.0.0.1:8080` in another.
+
+## AirDrop via OpenDrop
+
+Install [OpenDrop](https://github.com/seemoo-lab/opendrop) with OpenSSL and
+libarchive available. For the tested CLI, run this in an activated Python
+3.11 virtual environment and leave it on PATH.
+
+```sh
+python -m pip install 'setuptools<81' 'libarchive-c==2.9' 'zeroconf==0.38.7' 'Pillow==9.5.0' \
+  git+https://github.com/seemoo-lab/opendrop.git@11fe7ba7861093b302bc0637e8cb10adf2d29337
+```
+
+For Apple peers, use an AWDL-capable Mac or compatible Linux hardware
+running [OWL](https://github.com/seemoo-lab/owl). Make the recipient
+visible to everyone. Run discovery, press Ctrl+C to save the list, then
+send one file using the displayed index, ID or name. Check the upload
+message because OpenDrop can exit with status zero after a failed send.
+
+```sh
+./sekai airdrop discover
+./sekai airdrop send --to 0 "trip notes.txt"
+```
+
+**Use an isolated, trusted network.** OpenDrop does not authenticate peers.
+Its receiver listens on all interfaces and automatically extracts uploads
+into the current directory or an existing directory you choose. Use an
+empty directory and stop the receiver with Ctrl+C.
+
+```sh
+./sekai airdrop receive --yes --out Downloads
+```
+
+For OpenDrop peers on a link with IPv6 multicast, put `--interface NAME`
+between `airdrop` and the action on each device. The default is `awdl0`.
+On Linux, `bash tests/airdrop.sh` tests discovery and byte-for-byte transfers
+in both directions with stock OpenDrop on an isolated virtual link.

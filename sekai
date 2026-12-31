@@ -101,6 +101,18 @@ def main():
     receive = actions.add_parser("receive", help="wait for one offer")
     receive.add_argument("--out", default=".", help="existing destination directory")
     receive.add_argument("--yes", action="store_true", help="accept the first offer")
+    airdrop = backends.add_parser("airdrop", help="transfer with OpenDrop")
+    airdrop.add_argument("--interface", default="awdl0", help="AWDL interface (default awdl0)")
+    actions = airdrop.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="press Ctrl+C to save discovered receivers")
+    send = actions.add_parser("send", help="send one file")
+    send.add_argument("--to", required=True, help="index, ID or name from discovery")
+    send.add_argument("path")
+    receive = actions.add_parser("receive", help="accept all transfers on a trusted network")
+    receive.add_argument("--out", help="existing destination directory")
+    receive.add_argument("--yes", action="store_true", required=True,
+                         help="allow unauthenticated uploads on all interfaces")
+
     args = parser.parse_args()
 
     if args.backend == "sharedrop":
@@ -111,7 +123,12 @@ def main():
         from snapdrop import run
         return run(args, snap)
 
-    if args.backend == "portal":
+    if args.backend == "airdrop":
+        action = "find" if args.action == "discover" else args.action
+        command = ["opendrop", action, f"--interface={args.interface}"]
+        if args.action == "send":
+            command.extend([f"--receiver={args.to}", f"--file={args.path}"])
+    elif args.backend == "portal":
         command = ["portal", args.action, "--tui-style=raw"]
         if args.relay:
             command.append(f"--relay={args.relay}")
@@ -177,7 +194,7 @@ def main():
     else:
         command = akesi_command(args)
 
-    if args.backend in ("wormhole", "sendme", "portal") and args.action == "receive" and args.out is not None:
+    if args.backend in ("wormhole", "sendme", "portal", "airdrop") and args.action == "receive" and args.out is not None:
         # These clients receive in the working directory. Resolve relative PATH entries first.
         executable = shutil.which(command[0])
         if not executable:
