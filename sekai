@@ -257,6 +257,16 @@ def main():
     download.add_argument("remote", help="remote filename")
     download.add_argument("--out", dest="path", required=True, help="new local file")
 
+    dropbox = backends.add_parser("dropbox", help="transfer files by Dropbox revision")
+    actions = dropbox.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="upload a file and print its revision")
+    send.add_argument("path", help="local file")
+    send.add_argument("remote", help="Dropbox destination including filename, e.g. /photo.jpg")
+    send.add_argument("--update", metavar="REV", help="replace only this current revision")
+    receive = actions.add_parser("receive", help="download a selected Dropbox revision")
+    receive.add_argument("revision", help="revision ID printed by send")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     drive = backends.add_parser("drive", help="transfer files with Google Drive")
     actions = drive.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="create a file and print its Drive ID")
@@ -403,6 +413,10 @@ def main():
     if args.backend == "box":
         from box_transfer import run
         return run(args, box)
+    if args.backend == "dropbox":
+        from dropbox_transfer import run
+        return run(args, dropbox)
+
     if args.backend == "drive":
         from drive_transfer import run
         return run(args, drive)
