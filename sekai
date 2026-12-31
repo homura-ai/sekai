@@ -32,6 +32,17 @@ def main():
     receive.add_argument("--out", default=".", help="destination directory")
     receive.add_argument("--yes", action="store_true", help="accept all transfers automatically")
 
+    landrop = backends.add_parser("landrop", help="transfer with LANDrop v2 peers")
+    actions = landrop.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list nearby devices")
+    send = actions.add_parser("send", help="send files or folders")
+    send.add_argument("--to", required=True, help="device name, public key or host:port")
+    send.add_argument("paths", nargs="+")
+    receive = actions.add_parser("receive", help="listen for incoming transfers")
+    receive.add_argument("--out", default=".", help="destination directory")
+    receive.add_argument("--name", help="advertised device name")
+    receive.add_argument("--yes", action="store_true", help="accept all transfers automatically")
+
     taildrop = backends.add_parser("taildrop", help="transfer between your Tailscale devices")
     taildrop.add_argument("--socket", help="use a specific tailscaled socket")
     actions = taildrop.add_subparsers(dest="action", required=True)
@@ -197,6 +208,26 @@ def main():
             command.extend(["send", f"--to={args.to}", "--", *args.paths])
         else:
             command.extend(["receive", f"--dest={args.out}"])
+            if args.yes:
+                command.append("--yes")
+    elif args.backend == "landrop":
+        command = ["landrop-cli", args.action]
+        if args.action == "send":
+            if not args.to.strip() or "," in args.to:
+                landrop.error("--to requires one device (no commas)")
+            # landrop-cli follows symlinks during recursive sends.
+            for path in args.paths:
+                if os.path.isdir(path):
+                    for root, dirs, files in os.walk(path, onerror=lambda e: landrop.error(str(e))):
+                        for name in dirs + files:
+                            entry = os.path.join(root, name)
+                            if os.path.islink(entry):
+                                landrop.error(f"folder contains a symbolic link: {entry}")
+            command.extend([f"--to={args.to}", "--", *args.paths])
+        elif args.action == "receive":
+            command.append(f"--dir={args.out}")
+            if args.name:
+                command.append(f"--name={args.name}")
             if args.yes:
                 command.append("--yes")
     elif args.backend == "taildrop":
