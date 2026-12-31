@@ -177,7 +177,17 @@ def main():
     pizza_receive.add_argument("link", help="FilePizza download URL")
     pizza_receive.add_argument("--out", default=".", help="destination directory")
 
+    party = backends.add_parser("copyparty", help="resume and verify copyparty uploads")
+    actions = party.add_subparsers(dest="action", required=True)
+    upload = actions.add_parser("upload", help="upload one file and verify it by downloading it")
+    upload.add_argument("url", help="readable and writable destination folder URL")
+    upload.add_argument("path", help="local file")
+
     args = parser.parse_args()
+
+    if args.backend == "copyparty":
+        from copyparty_transfer import run
+        return run(args, party)
 
     if args.backend == "qrcp":
         from qrcp_transfer import run

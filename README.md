@@ -406,3 +406,20 @@ long download link they share.
 The CLI receives all offered files over WebRTC into the current directory
 or the directory given with `--out`. It refuses to overwrite existing files.
 For a protected transfer, set `FILEPIZZA_PASSWORD` for this command.
+
+## copyparty
+
+Install [copyparty](https://github.com/9001/copyparty) (tested with
+`pip install copyparty==1.20.29`) and put its `u2c` client on PATH.
+Use a folder URL with read and write access. For password-protected
+folders, set `U2C_PW` in the environment.
+
+```sh
+./sekai copyparty upload https://files.example.org/inbox/ "trip video.mp4"
+```
+
+After an interruption, repeat the command with the unchanged file.
+While the server retains the partial upload, u2c sends only missing chunks.
+Sekai downloads the completed file once and compares it byte for byte
+before printing its verified URL. A failed check leaves the upload on
+the server.
