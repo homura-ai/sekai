@@ -12,7 +12,7 @@
 - [x] [Taildrop](https://tailscale.com/taildrop) — Transfer files between a user's own Tailscale devices.
 - [x] [Sendme](https://github.com/n0-computer/sendme) — Generate and accept Iroh transfer tickets.
 - [x] [Snapdrop](https://github.com/RobinLinus/snapdrop) — Discover and exchange files with Snapdrop browser peers.
-- [ ] [ShareDrop](https://github.com/ShareDropio/sharedrop) — Join ShareDrop rooms and exchange files with browser peers.
+- [x] [ShareDrop](https://github.com/ShareDropio/sharedrop) — Join ShareDrop rooms and exchange files with browser peers.
 - [ ] [AirDrop via OpenDrop](https://github.com/seemoo-lab/opendrop) — Experiment with discovery and transfers on compatible hardware.
 - [ ] [Portal](https://github.com/SpatiumPortae/portal) — Generate and accept transfer codes compatible with the Portal CLI.
 - [ ] [PairDrop](https://github.com/schlagmichdoch/PairDrop) — Join a temporary room and exchange files with browser peers.

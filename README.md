@@ -186,3 +186,30 @@ automatically on a trusted network. Stop listening with Ctrl+C.
 
 To test both directions, run `python3 tests/snapdrop.py "$site"` against a
 dedicated Snapdrop deployment. The test uses the stock browser interface.
+
+## ShareDrop Classic
+
+Use a trusted [ShareDrop Classic](https://github.com/ShareDropio/sharedrop)
+deployment. The site runs in a fresh headless browser and has access to
+any file you select. Install Playwright in the Python environment that
+runs Sekai and install its Chromium browser.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+room=https://drop.example.org/rooms/your-room
+./sekai sharedrop --room "$room" discover
+./sekai sharedrop --room "$room" send --to "Diligent Piglet" photo.jpg
+./sekai sharedrop --room "$room" receive --out Downloads
+```
+
+Keep the other browser open in the same room. Use the full invitation URL
+or the site's root URL for its local room. Discovery waits for a peer and
+prints labels and IDs. Use an ID if labels collide. Each command joins
+with a new identity. Send one nonempty file at a time. To receive, select
+the printed label in the other browser and confirm the offer in Sekai.
+Use `--yes` to accept the first offer automatically. The destination
+defaults to the current directory. Existing files are never overwritten.
+
+To test both directions with a separate Chromium peer, run
+`python3 tests/sharedrop.py "$room"` in a fresh private invitation room.

@@ -4,3 +4,4 @@
 - [Magic Wormhole](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:ad5e6d0d-daec-4e5c-989e-0f6500e59df0) receives inside an existing directory to preserve Wormhole’s refusal to overwrite files. Passing `--output-file` instead would allow replacement.
 - [Sendme](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:9c92b0c7-5062-4b2c-8adb-84c4cec4c8c0) uses Sendme’s default relay and direct addresses for connectivity. Use `--no-relay` on both peers for direct connections only.
 - [Snapdrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:03350b99-9030-43fb-9c4b-02fa4528b56b) uses the browser client from an explicit trusted site. Change `--server` on Sekai and open the matching URL in the browser to switch deployments.
+- [ShareDrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:883e9cef-bdc2-43f2-a11c-f571c6828ed2) runs the Classic web client in temporary Chromium sessions. Change `--room` to use a different trusted deployment.

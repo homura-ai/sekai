@@ -82,7 +82,21 @@ def main():
     receive = actions.add_parser("receive", help="listen for incoming files")
     receive.add_argument("--out", default=".", help="existing destination directory")
     receive.add_argument("--yes", action="store_true", help="save incoming files automatically")
+    drop = backends.add_parser("sharedrop", help="join a trusted ShareDrop Classic site")
+    drop.add_argument("--room", required=True, help="full URL of the site or room")
+    actions = drop.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list browser peers in the room")
+    send = actions.add_parser("send", help="send one file")
+    send.add_argument("--to", required=True, help="exact peer label or ID from discovery")
+    send.add_argument("path")
+    receive = actions.add_parser("receive", help="wait for one offer")
+    receive.add_argument("--out", default=".", help="existing destination directory")
+    receive.add_argument("--yes", action="store_true", help="accept the first offer")
     args = parser.parse_args()
+
+    if args.backend == "sharedrop":
+        from sharedrop import run
+        return run(args)
 
     if args.backend == "snapdrop":
         from snapdrop import run
