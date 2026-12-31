@@ -123,7 +123,20 @@ def main():
     receive = actions.add_parser("receive", help="wait for one transfer")
     receive.add_argument("--out", default=".", help="existing destination directory")
     receive.add_argument("--yes", action="store_true", help="accept the first offer automatically")
+
+    kde = backends.add_parser("kdeconnect", help="transfer with paired KDE Connect devices")
+    actions = kde.add_subparsers(dest="action", required=True)
+    actions.add_parser("discover", help="list paired and reachable devices")
+    send = actions.add_parser("send", help="send files")
+    send.add_argument("--to", required=True, help="device ID from discovery")
+    send.add_argument("paths", nargs="+")
+    actions.add_parser("receive", help="report files saved by KDE Connect")
+
     args = parser.parse_args()
+
+    if args.backend == "kdeconnect":
+        from kdeconnect import run
+        return run(args, kde)
 
     if args.backend == "pairdrop":
         from pairdrop import run

@@ -298,3 +298,23 @@ directory) and refuses existing names. Local-network discovery is disabled.
 Run `python3 tests/pairdrop.py http://localhost:29681/` with a dedicated
 PairDrop site at that address. The test creates a room and compares files
 in both directions with the stock browser client.
+
+## KDE Connect
+
+On Linux, install [KDE Connect](https://userbase.kde.org/KDEConnect)
+(tested with 26.12) and PyGObject with Gio. Pair the devices in KDE Connect
+and enable the Share plugin on both. Run Sekai in your desktop session.
+Use the device ID from the first column of discovery.
+
+```sh
+./sekai kdeconnect discover
+./sekai kdeconnect send --to DEVICE_ID photo.jpg "trip notes.txt"
+./sekai kdeconnect receive
+```
+
+Discovery lists paired, reachable devices. Sending queues files with the
+desktop daemon. Keep the files available until the transfer finishes.
+KDE Connect automatically accepts files from paired devices into its
+configured folder (usually Downloads). The receive command prints the
+sender ID and local file URL as each file arrives. Ctrl+C stops reporting.
+To stop accepting files, disable the Share plugin for that device.

@@ -8,3 +8,4 @@
 - [Portal](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:68859cf0-48b8-4078-b248-96fd75b4973f) prints the code in raw mode and prompts before overwriting. Remove `--tui-style=raw` and `--yes=false` to inherit Portal’s settings.
 - [OpenDrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:5edf232b-f28f-4a99-bbf3-7c0af074f187) requires `receive --yes` because the listener accepts every upload. Press Ctrl+C to stop accepting files.
 - [PairDrop](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:36c6032e-9325-4ef1-95a8-eaaafa6ae7e4) uses the invitation URL and peer ID to target a temporary room without joining the IP room. Change `--room` to switch sites or rooms and rediscover the peer ID.
+- [KDE Connect](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:a2d0b8a0-3646-4786-b40d-2b3507e981a5) uses the desktop daemon’s pairing and automatic saves. Change the destination or disable incoming transfers in the device’s Share plugin settings.
