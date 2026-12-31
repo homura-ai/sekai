@@ -32,7 +32,7 @@
 - [x] [Gokapi](https://github.com/Forceu/Gokapi) — Create expiring download links and verify expiration.
 - [x] [Dufs](https://github.com/sigoden/dufs) — Browse a share and transfer files over HTTP and WebDAV.
 - [ ] [MicroBin](https://github.com/szabodanika/microbin) — Share text and file attachments and open the resulting links.
-- [ ] [tus](https://tus.io/protocols/resumable-upload) — Resume an interrupted upload at the server's reported offset and verify the result.
+- [x] [tus](https://tus.io/protocols/resumable-upload) — Resume an interrupted upload at the server's reported offset and verify the result.
 
 ## File transfer protocols and networks
 
