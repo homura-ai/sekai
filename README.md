@@ -41,7 +41,29 @@ command uses a temporary identity. The receiver prompts before accepting
 transfers and saves to the current directory by default. Stop it with
 Ctrl+C. Use `--yes` only on a trusted network to accept all incoming files.
 
+## Taildrop
+
+Install [Tailscale](https://tailscale.com/taildrop), enable Taildrop on
+your tailnet and sign in to both devices with the same user account.
+Use a device name or Tailscale IP from discovery.
+
+```sh
+./sekai taildrop discover
+./sekai taildrop send --to laptop photo.jpg "trip notes.txt"
+./sekai taildrop receive --out Downloads
+```
+
+On Linux, receive moves pending files from the Taildrop inbox to an existing
+directory (default current directory). Add `--wait` to wait if the inbox
+is empty. Name conflicts stay in the inbox. To select a specific daemon,
+put `--socket PATH` between `taildrop` and the action.
+
 ## Interoperability tests
+
+Run `bash tests/taildrop.sh` on Linux with Tailscale, Go 1.27.1 or newer,
+`ip`, GNU `timeout` and unprivileged user and network namespaces. It builds
+Tailscale’s test control server and compares files exchanged in both
+directions with the stock CLI on an isolated two-device tailnet.
 
 With `lsq` and [ZapSend 0.1.0](https://github.com/Urdemonlord/zapsend/releases/tag/v0.1.0)
 on PATH, run `bash tests/localsend.sh` on Linux with unprivileged user and
