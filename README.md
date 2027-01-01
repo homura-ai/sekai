@@ -1008,3 +1008,22 @@ To test locally, start `fake-gcs-server -scheme http -backend memory -host 127.0
 and put rclone on PATH. Run
 `STORAGE_EMULATOR_HOST=http://127.0.0.1:4443 python tests/gcs_transfer_test.py`.
 The test creates a versioned bucket in the emulator and exchanges files with rclone.
+
+## Backblaze B2
+
+Install `python -m pip install 'b2sdk>=2,<3'` and set `B2_APPLICATION_KEY_ID`
+and `B2_APPLICATION_KEY` in your environment. Use an existing bucket and a key
+that can list the bucket, write files and read files.
+
+```sh
+id=$(./sekai b2 send archive.tar b2://my-bucket/backups/archive.tar)
+./sekai b2 receive "$id" --out restored.tar
+```
+
+The SDK splits large uploads into parts automatically. Send prints the file ID
+for that version. Keep it to retrieve the same bytes after another upload to the
+same name, provided the version is still retained. Receive creates a new file
+in an existing directory.
+
+Run `python tests/b2_transfer_test.py` for a multipart round trip with a second
+Backblaze SDK client and the SDK's in-memory simulator. No account is needed.

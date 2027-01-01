@@ -42,3 +42,4 @@
 - [Proton Drive](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:ae26412f-e658-4596-9426-78a4e89edeec) uses the rclone remote named `protondrive` for folder transfers. Change or remove it with `rclone config`.
 - [Azure Blob Storage](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:04a0a12d-1f12-406a-9b67-4a6ae72305e3) creates blobs and reads each committed version back for verification. Use rclone directly to overwrite a blob or skip the readback.
 - [Google Cloud Storage](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:7e6e3448-8084-493c-9adf-b70a068a31e2) prints the uploaded generation and requires `--generation` on receive. Pass a different retained generation to retrieve another version.
+- [Backblaze B2](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:1ac1bb27-6bb1-4c68-9d51-ec97f942e842) uses the native B2 file ID printed by send. Pass another retained file ID to receive a different version.
