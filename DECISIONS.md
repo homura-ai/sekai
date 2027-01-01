@@ -37,3 +37,4 @@
 - [Dropbox](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:cb8dea8b-e5d6-49aa-87cd-a12284e939d5) creates files by default. Use `send --update REV` to replace a specific current revision and `receive REV` to recover an earlier copy.
 - [MEGA](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:138532f6-108d-46c1-abae-f046d45e7564) uses the rclone remote named `mega` and refuses overwrites. Use `rclone config` to change or remove that remote.
 - [iCloud Drive](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:e427f20f-56f3-4ad9-bb35-29d4ef804945) uses a temporary Safari page on a selected network interface. Press Ctrl+C to revoke the URL and restart with another `--bind` address to change interfaces.
+- [pCloud](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:711af124-4bd0-444d-bb9f-04ee030558f1) uses the rclone remote named `pcloud` for folder transfers. Use `rclone config` to change or remove that remote.

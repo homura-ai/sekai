@@ -902,3 +902,21 @@ require a filesystem that supports hard links.
 Run `python tests/mega.py` with rclone on PATH for a two-way transfer test
 against a disposable local alias. It doesn't use your account or test MEGA
 authentication.
+
+## pCloud
+
+Install [rclone](https://rclone.org/pcloud/) and use `rclone config` to
+create a remote named `pcloud` of type `pcloud`. Authorize your account
+and select the region where your files are stored.
+
+```sh
+./sekai pcloud send photo.jpg --folder "Photos/Summer trip"
+./sekai pcloud receive "Photos/Summer trip/photo.jpg" --out saved.jpg
+```
+
+Choose a folder relative to the remote root. Send creates missing folders
+and prints the path to use with receive. Use a new filename for each upload
+and a new local output path on a filesystem that supports hard links.
+
+Run `python tests/pcloud.py` with rclone on PATH to check both directions
+against a disposable local alias. This test doesn't access a pCloud account.
