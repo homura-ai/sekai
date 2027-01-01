@@ -13,7 +13,9 @@ SEKAI = Path(__file__).resolve().parents[1] / "sekai"
 
 
 def exercise():
-    endpoint = os.environ["STORAGE_EMULATOR_HOST"].rstrip("/")
+    endpoint = os.environ.get("STORAGE_EMULATOR_HOST", "").rstrip("/")
+    if not endpoint.strip():
+        raise SystemExit("Set STORAGE_EMULATOR_HOST to the fake-gcs-server URL")
     bucket = storage.Client().bucket("sekai-" + uuid.uuid4().hex)
     bucket.versioning_enabled = True
     bucket.create()
