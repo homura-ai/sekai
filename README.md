@@ -987,3 +987,24 @@ Receive also requires a new destination file.
 To test locally, start `azurite-blob --skipApiVersionCheck` on its default port.
 With rclone on PATH, run `python tests/azureblob_transfer_test.py`. The test uses
 a disposable emulator container and checks both transfer directions.
+
+## Google Cloud Storage
+
+Install `python -m pip install 'google-cloud-storage>=3'` and configure
+[Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc).
+Use an existing bucket. Sending to the same name replaces the live object.
+Enable [Object Versioning](https://cloud.google.com/storage/docs/object-versioning)
+before replacing it if you need to retrieve older generations.
+
+```sh
+generation=$(./sekai gcs send photo.jpg gs://my-bucket/trip/photo.jpg)
+./sekai gcs receive gs://my-bucket/trip/photo.jpg --generation "$generation" --out copy.jpg
+```
+
+Send prints the generation assigned by Cloud Storage. Receive requires
+that exact version to exist and saves it to a new file in an existing directory.
+
+To test locally, start `fake-gcs-server -scheme http -backend memory -host 127.0.0.1`
+and put rclone on PATH. Run
+`STORAGE_EMULATOR_HOST=http://127.0.0.1:4443 python tests/gcs_transfer_test.py`.
+The test creates a versioned bucket in the emulator and exchanges files with rclone.

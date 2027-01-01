@@ -276,6 +276,16 @@ def main():
     receive.add_argument("remote", help="container/blob")
     receive.add_argument("--out", required=True, help="new local file")
 
+    gcs = backends.add_parser("gcs", help="transfer Google Cloud Storage object generations")
+    actions = gcs.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="replace an object and print its new generation")
+    send.add_argument("path", help="local file")
+    send.add_argument("remote", help="gs://bucket/object")
+    receive = actions.add_parser("receive", help="download a specific object generation")
+    receive.add_argument("remote", help="gs://bucket/object")
+    receive.add_argument("--generation", required=True, help="generation number printed by send")
+    receive.add_argument("--out", required=True, help="new local file")
+
     s3 = backends.add_parser("s3", help="transfer objects with Amazon S3 or a compatible service")
     s3.add_argument("--endpoint-url", help="custom S3 service URL")
     actions = s3.add_subparsers(dest="action", required=True)
@@ -475,6 +485,9 @@ def main():
         from azureblob_transfer import run
         return run(args, azure)
 
+    if args.backend == "gcs":
+        from gcs_transfer import run
+        return run(args, gcs)
     if args.backend == "s3":
         from s3_transfer import run
         return run(args, s3)
