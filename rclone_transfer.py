@@ -1,4 +1,4 @@
-"""Transfer individual files using rclone's configured MEGA or pCloud remote."""
+"""Transfer individual files using rclone's configured cloud remote."""
 
 import os
 from pathlib import Path
@@ -8,6 +8,9 @@ import tempfile
 
 def run(args, parser):
     prefix = args.backend + ":"
+    client = ["rclone"]
+    if args.backend == "protondrive":
+        client.append("--protondrive-original-file-size")
     if args.action == "send":
         source = Path(args.path).absolute()
         if not source.is_file() or source.is_symlink():
@@ -22,7 +25,7 @@ def run(args, parser):
     try:
         if args.action == "send":
             # MEGA lacks hashes. Force comparison to fail even for same-size collisions.
-            subprocess.run(["rclone", "copyto", "--immutable", "--ignore-times",
+            subprocess.run([*client, "copyto", "--immutable", "--ignore-times", "--ignore-existing=false",
                             "--", source, prefix + remote], check=True)
             print(remote)
         else:
@@ -32,7 +35,7 @@ def run(args, parser):
             with tempfile.TemporaryDirectory(dir=output.parent) as directory:
                 folder, name = remote.rsplit("/", 1)
                 staged = Path(directory) / name
-                subprocess.run(["rclone", "copy", "--no-traverse", "--files-from-raw", "-",
+                subprocess.run([*client, "copy", "--no-traverse", "--files-from-raw", "-",
                                 "--", prefix + folder, directory],
                                input=(name + "\n").encode(), check=True)
                 if not staged.is_file():

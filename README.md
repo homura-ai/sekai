@@ -946,3 +946,24 @@ on a service, use `--bucket NAME` with an existing disposable, unversioned
 bucket and optionally `--endpoint-url URL`. The test uploads and deletes two
 17 MiB objects under a random prefix. Use the AWS CLI's classic S3 transfer
 client (`s3.preferred_transfer_client = classic`) with rclone serve s3.
+
+## Proton Drive
+
+Use `rclone config` to create a remote named `protondrive` of type
+`protondrive`. Follow rclone’s prompts for login and two-factor authentication.
+The [backend is in beta](https://rclone.org/protondrive/) and may be
+incompatible with some accounts. Check access with `rclone lsd protondrive:`.
+
+```sh
+./sekai protondrive send photo.jpg --folder "Trips/First day"
+./sekai protondrive receive "Trips/First day/photo.jpg" --out saved.jpg
+```
+
+Send prints the remote path. Use a new filename and a new local output
+path on a filesystem that supports hard links.
+
+Run `python tests/protondrive.py` with rclone on PATH to check both directions
+using a disposable local alias and test the Proton backend without credentials.
+To verify authentication, encryption and storage on your account, run
+`SEKAI_TEST_PROTON_LIVE=1 python tests/protondrive.py`. This leaves a unique
+`sekai-…` folder containing a random test file.
