@@ -267,6 +267,15 @@ def main():
     receive.add_argument("revision", help="revision ID printed by send")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    azure = backends.add_parser("azureblob", help="transfer Azure block blobs")
+    actions = azure.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="create a blob and verify it by downloading it")
+    send.add_argument("path", help="local file")
+    send.add_argument("remote", help="container/blob")
+    receive = actions.add_parser("receive", help="download a blob")
+    receive.add_argument("remote", help="container/blob")
+    receive.add_argument("--out", required=True, help="new local file")
+
     s3 = backends.add_parser("s3", help="transfer objects with Amazon S3 or a compatible service")
     s3.add_argument("--endpoint-url", help="custom S3 service URL")
     actions = s3.add_subparsers(dest="action", required=True)
@@ -461,6 +470,10 @@ def main():
     if args.backend == "dropbox":
         from dropbox_transfer import run
         return run(args, dropbox)
+
+    if args.backend == "azureblob":
+        from azureblob_transfer import run
+        return run(args, azure)
 
     if args.backend == "s3":
         from s3_transfer import run

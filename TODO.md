@@ -56,5 +56,5 @@
 - [x] [pCloud](https://rclone.org/pcloud/) — Transfer files to and from a selected folder.
 - [x] [Amazon S3](https://rclone.org/s3/) — Test multipart transfers against S3 and a compatible endpoint.
 - [ ] [Google Cloud Storage](https://rclone.org/googlecloudstorage/) — Upload and retrieve a specific object generation.
-- [ ] [Azure Blob Storage](https://rclone.org/azureblob/) — Upload blocks and verify the assembled blob.
+- [x] [Azure Blob Storage](https://rclone.org/azureblob/) — Upload blocks and verify the assembled blob.
 - [ ] [Backblaze B2](https://rclone.org/b2/) — Transfer a large file and retrieve it by version.

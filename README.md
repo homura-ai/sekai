@@ -967,3 +967,23 @@ using a disposable local alias and test the Proton backend without credentials.
 To verify authentication, encryption and storage on your account, run
 `SEKAI_TEST_PROTON_LIVE=1 python tests/protondrive.py`. This leaves a unique
 `sekai-…` folder containing a random test file.
+
+## Azure Blob Storage
+
+Install the Python package `azure-storage-blob` and set
+`AZURE_STORAGE_CONNECTION_STRING` for an account with an existing container.
+Sending needs both write and read access.
+
+```sh
+./sekai azureblob send video.mp4 media/trip/video.mp4
+./sekai azureblob receive media/trip/video.mp4 --out copy.mp4
+```
+
+Send stages blocks and commits them in order to a new blob. It downloads the
+committed version and compares SHA-256 before printing the remote path. Budget
+for a full read per upload. If verification fails, the blob may already exist.
+Receive also requires a new destination file.
+
+To test locally, start `azurite-blob --skipApiVersionCheck` on its default port.
+With rclone on PATH, run `python tests/azureblob_transfer_test.py`. The test uses
+a disposable emulator container and checks both transfer directions.
