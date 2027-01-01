@@ -40,3 +40,4 @@
 - [pCloud](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:711af124-4bd0-444d-bb9f-04ee030558f1) uses the rclone remote named `pcloud` for folder transfers. Use `rclone config` to change or remove that remote.
 - [Amazon S3](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:8a70e92e-0327-4e99-b61b-cd925adc164a) uses boto3 with the AWS profile by default. Pass `--endpoint-url` for another service or omit it to return to AWS. Sending replaces a key, so choose a fresh key to preserve an object.
 - [Proton Drive](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:ae26412f-e658-4596-9426-78a4e89edeec) uses the rclone remote named `protondrive` for folder transfers. Change or remove it with `rclone config`.
+- [Azure Blob Storage](t3-thread://v2/1b97631a-43ed-4981-99e9-bc3337313a04/mcp:04a0a12d-1f12-406a-9b67-4a6ae72305e3) creates blobs and reads each committed version back for verification. Use rclone directly to overwrite a blob or skip the readback.
