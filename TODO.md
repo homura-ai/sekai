@@ -57,4 +57,4 @@
 - [x] [Amazon S3](https://rclone.org/s3/) — Test multipart transfers against S3 and a compatible endpoint.
 - [x] [Google Cloud Storage](https://rclone.org/googlecloudstorage/) — Upload and retrieve a specific object generation.
 - [x] [Azure Blob Storage](https://rclone.org/azureblob/) — Upload blocks and verify the assembled blob.
-- [ ] [Backblaze B2](https://rclone.org/b2/) — Transfer a large file and retrieve it by version.
+- [x] [Backblaze B2](https://rclone.org/b2/) — Transfer a large file and retrieve it by version.
