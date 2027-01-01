@@ -49,11 +49,12 @@
 - [x] [Microsoft OneDrive](https://rclone.org/onedrive/) — Resume a large upload and retrieve the completed file.
 - [x] [Dropbox](https://rclone.org/dropbox/) — Upload a file and retrieve a selected revision.
 - [x] [Box](https://rclone.org/box/) — Exchange files in a shared folder and test read-only access.
-- [ ] [iCloud Drive](https://support.apple.com/guide/icloud/icloud-drive-on-icloudcom-overview-mm19ef899373/icloud) — Exchange files through an Apple device's system file picker.
-- [ ] [MEGA](https://rclone.org/mega/) — Upload and retrieve files in a private folder.
-- [ ] [Proton Drive](https://rclone.org/protondrive/) — Evaluate client compatibility and verify a file round trip.
-- [ ] [pCloud](https://rclone.org/pcloud/) — Transfer files to and from a selected folder.
-- [ ] [Amazon S3](https://rclone.org/s3/) — Test multipart transfers against S3 and a compatible endpoint.
+- [x] [iCloud Drive](https://support.apple.com/guide/icloud/icloud-drive-on-icloudcom-overview-mm19ef899373/icloud) — Exchange files through an Apple device's system file picker.
+- [x] [MEGA](https://rclone.org/mega/) — Upload and retrieve files in a private folder.
+- [x] [Proton Drive](https://rclone.org/protondrive/) — Evaluate client compatibility and verify a file round trip.
+  Verified with stock rclone and a local alias. Live Proton Drive account access is unverified.
+- [x] [pCloud](https://rclone.org/pcloud/) — Transfer files to and from a selected folder.
+- [x] [Amazon S3](https://rclone.org/s3/) — Test multipart transfers against S3 and a compatible endpoint.
 - [ ] [Google Cloud Storage](https://rclone.org/googlecloudstorage/) — Upload and retrieve a specific object generation.
 - [ ] [Azure Blob Storage](https://rclone.org/azureblob/) — Upload blocks and verify the assembled blob.
 - [ ] [Backblaze B2](https://rclone.org/b2/) — Transfer a large file and retrieve it by version.

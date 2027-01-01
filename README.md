@@ -773,6 +773,26 @@ Slides require export and cannot be downloaded as binary files this way.
 Run `python tests/drive.py` to exercise both commands with Google's client
 against a local Drive v3 HTTP fixture. This test uses no account.
 
+## iCloud Drive
+
+Install Werkzeug with `python3 -m pip install Werkzeug`. On a trusted
+network, substitute the Sekai computer’s LAN IPv4 address below. Open the
+printed URL in Safari on the Apple device. Anyone with the URL can use
+the transfer over unencrypted HTTP until you press Ctrl+C.
+
+```sh
+./sekai icloud --bind 192.168.1.10 send photo.jpg
+./sekai icloud --bind 192.168.1.10 receive --out report.pdf
+```
+
+For `send`, download the file. If [Safari downloads](https://support.apple.com/en-us/102440)
+go to local storage, move the file to iCloud Drive in Files or use
+Share → Save to Files and choose iCloud Drive. For `receive`, tap Choose
+File, browse to iCloud Drive, select the file and tap Send to Sekai.
+Sekai saves to a new file in an existing directory. Wait for the save
+confirmation or the download to finish before pressing Ctrl+C. Apple
+handles sign-in and syncing on the device.
+
 ## Box
 
 Install the official Python SDK with `python -m pip install 'boxsdk>=10.22,<11'`.
@@ -863,26 +883,87 @@ Use the printed item ID with `receive`, which requires a new output path.
 Run `python tests/onedrive.py` with rclone 1.76.1 on PATH to check interrupted
 upload, resume and retrieval with Sekai and rclone against a local fixture.
 
-## Proton Drive
+## MEGA
 
-Install rclone (tested with 1.76.1). Run `rclone config` and create a
-`protondrive` remote named `proton`. Follow rclone's prompts for login and
-two-factor authentication. The [backend is in beta](https://rclone.org/protondrive/)
-and may be incompatible with some accounts. Check access with
-`rclone lsd proton:` before transferring files.
+Install [rclone](https://rclone.org/mega/) and run `rclone config` to create
+a remote named `mega` of type `mega` for your account. Choose a folder you
+haven't shared. Sekai uses the folder's existing permissions and creates
+missing folders without generating public links.
 
 ```sh
-./sekai protondrive send photo.jpg "Trips/first day.jpg"
-./sekai protondrive receive "Trips/first day.jpg" --out saved.jpg
+./sekai mega send photo.jpg --folder private/trip
+./sekai mega receive private/trip/photo.jpg --out saved.jpg
 ```
 
-For another remote, put `--remote NAME` before the action. Both paths must
-name files. Send uses rclone's immutable mode to reject existing files.
-Receive stages the download beside the destination and creates a hard link
-once complete, so the destination filesystem must support hard links.
+Send prints the path to use with receive. Use a new filename for each upload
+and a new local output path. Downloads are staged beside the output and
+require a filesystem that supports hard links.
 
-Run `python tests/protondrive.py` for a stock rclone round trip with a local
-alias and a missing-credentials check with the Proton backend. To exercise
-Proton authentication, encryption and storage, run
-`SEKAI_TEST_PROTON_REMOTE=proton python tests/protondrive.py`. This leaves
-a unique `sekai-…` folder with a random test file in the account.
+Run `python tests/mega.py` with rclone on PATH for a two-way transfer test
+against a disposable local alias. It doesn't use your account or test MEGA
+authentication.
+
+## pCloud
+
+Install [rclone](https://rclone.org/pcloud/) and use `rclone config` to
+create a remote named `pcloud` of type `pcloud`. Authorize your account
+and select the region where your files are stored.
+
+```sh
+./sekai pcloud send photo.jpg --folder "Photos/Summer trip"
+./sekai pcloud receive "Photos/Summer trip/photo.jpg" --out saved.jpg
+```
+
+Choose a folder relative to the remote root. Send creates missing folders
+and prints the path to use with receive. Use a new filename for each upload
+and a new local output path on a filesystem that supports hard links.
+
+Run `python tests/pcloud.py` with rclone on PATH to check both directions
+against a disposable local alias. This test doesn't access a pCloud account.
+
+## Amazon S3
+
+Install the AWS SDK with `python -m pip install 'boto3[crt]>=1.40'`.
+Use your AWS profile or set the standard AWS credentials and region in the
+environment. For another service, use its own credentials and put
+`--endpoint-url` before the action.
+
+```sh
+./sekai s3 send video.mp4 s3://my-bucket/trip/video.mp4
+./sekai s3 receive s3://my-bucket/trip/video.mp4 --out copy.mp4
+./sekai s3 --endpoint-url http://127.0.0.1:9000 send video.mp4 s3://media/video.mp4
+```
+
+Sending replaces the object at that key and prints its URI. Receiving requires
+a new local filename. Add `receive --no-sign-request` for public objects.
+The SDK uses multipart uploads and ranged downloads from 8 MiB, with 8 MiB
+parts for ordinary files.
+
+With AWS CLI v2 on PATH, run `python tests/s3_transfer_test.py --public` to
+compare a public NOAA download on Amazon S3 with the CLI. Install
+`moto[server]` and omit `--public` for a local two-way test. To exercise writes
+on a service, use `--bucket NAME` with an existing disposable, unversioned
+bucket and optionally `--endpoint-url URL`. The test uploads and deletes two
+17 MiB objects under a random prefix. Use the AWS CLI's classic S3 transfer
+client (`s3.preferred_transfer_client = classic`) with rclone serve s3.
+
+## Proton Drive
+
+Use `rclone config` to create a remote named `protondrive` of type
+`protondrive`. Follow rclone’s prompts for login and two-factor authentication.
+The [backend is in beta](https://rclone.org/protondrive/) and may be
+incompatible with some accounts. Check access with `rclone lsd protondrive:`.
+
+```sh
+./sekai protondrive send photo.jpg --folder "Trips/First day"
+./sekai protondrive receive "Trips/First day/photo.jpg" --out saved.jpg
+```
+
+Send prints the remote path. Use a new filename and a new local output
+path on a filesystem that supports hard links.
+
+Run `python tests/protondrive.py` with rclone on PATH to check both directions
+using a disposable local alias and test the Proton backend without credentials.
+To verify authentication, encryption and storage on your account, run
+`SEKAI_TEST_PROTON_LIVE=1 python tests/protondrive.py`. This leaves a unique
+`sekai-…` folder containing a random test file.
