@@ -920,3 +920,29 @@ and a new local output path on a filesystem that supports hard links.
 
 Run `python tests/pcloud.py` with rclone on PATH to check both directions
 against a disposable local alias. This test doesn't access a pCloud account.
+
+## Amazon S3
+
+Install the AWS SDK with `python -m pip install 'boto3[crt]>=1.40'`.
+Use your AWS profile or set the standard AWS credentials and region in the
+environment. For another service, use its own credentials and put
+`--endpoint-url` before the action.
+
+```sh
+./sekai s3 send video.mp4 s3://my-bucket/trip/video.mp4
+./sekai s3 receive s3://my-bucket/trip/video.mp4 --out copy.mp4
+./sekai s3 --endpoint-url http://127.0.0.1:9000 send video.mp4 s3://media/video.mp4
+```
+
+Sending replaces the object at that key and prints its URI. Receiving requires
+a new local filename. Add `receive --no-sign-request` for public objects.
+The SDK uses multipart uploads and ranged downloads from 8 MiB, with 8 MiB
+parts for ordinary files.
+
+With AWS CLI v2 on PATH, run `python tests/s3_transfer_test.py --public` to
+compare a public NOAA download on Amazon S3 with the CLI. Install
+`moto[server]` and omit `--public` for a local two-way test. To exercise writes
+on a service, use `--bucket NAME` with an existing disposable, unversioned
+bucket and optionally `--endpoint-url URL`. The test uploads and deletes two
+17 MiB objects under a random prefix. Use the AWS CLI's classic S3 transfer
+client (`s3.preferred_transfer_client = classic`) with rclone serve s3.
