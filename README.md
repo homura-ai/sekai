@@ -862,3 +862,23 @@ Use the printed item ID with `receive`, which requires a new output path.
 
 Run `python tests/onedrive.py` with rclone 1.76.1 on PATH to check interrupted
 upload, resume and retrieval with Sekai and rclone against a local fixture.
+
+## MEGA
+
+Install [rclone](https://rclone.org/mega/) and run `rclone config` to create
+a remote named `mega` of type `mega` for your account. Choose a folder you
+haven't shared. Sekai uses the folder's existing permissions and creates
+missing folders without generating public links.
+
+```sh
+./sekai mega send photo.jpg --folder private/trip
+./sekai mega receive private/trip/photo.jpg --out saved.jpg
+```
+
+Send prints the path to use with receive. Use a new filename for each upload
+and a new local output path. Downloads are staged beside the output and
+require a filesystem that supports hard links.
+
+Run `python tests/mega.py` with rclone on PATH for a two-way transfer test
+against a disposable local alias. It doesn't use your account or test MEGA
+authentication.
