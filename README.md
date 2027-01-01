@@ -773,6 +773,26 @@ Slides require export and cannot be downloaded as binary files this way.
 Run `python tests/drive.py` to exercise both commands with Google's client
 against a local Drive v3 HTTP fixture. This test uses no account.
 
+## iCloud Drive
+
+Install Werkzeug with `python3 -m pip install Werkzeug`. On a trusted
+network, substitute the Sekai computer’s LAN IPv4 address below. Open the
+printed URL in Safari on the Apple device. Anyone with the URL can use
+the transfer over unencrypted HTTP until you press Ctrl+C.
+
+```sh
+./sekai icloud --bind 192.168.1.10 send photo.jpg
+./sekai icloud --bind 192.168.1.10 receive --out report.pdf
+```
+
+For `send`, download the file. If [Safari downloads](https://support.apple.com/en-us/102440)
+go to local storage, move the file to iCloud Drive in Files or use
+Share → Save to Files and choose iCloud Drive. For `receive`, tap Choose
+File, browse to iCloud Drive, select the file and tap Send to Sekai.
+Sekai saves to a new file in an existing directory. Wait for the save
+confirmation or the download to finish before pressing Ctrl+C. Apple
+handles sign-in and syncing on the device.
+
 ## Box
 
 Install the official Python SDK with `python -m pip install 'boxsdk>=10.22,<11'`.

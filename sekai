@@ -296,6 +296,14 @@ def main():
     receive.add_argument("file_id")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    icloud = backends.add_parser("icloud", help="exchange files through the Apple Files picker")
+    icloud.add_argument("--bind", required=True, help="local IPv4 address reachable from Safari")
+    actions = icloud.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="offer a file for download into Files")
+    send.add_argument("path")
+    receive = actions.add_parser("receive", help="save a file selected in Files")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     box = backends.add_parser("box", help="transfer files with Box")
     actions = box.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="create a file and print its Box ID")
@@ -430,6 +438,9 @@ def main():
         from piping_transfer import run
         return run(args, piping)
 
+    if args.backend == "icloud":
+        from icloud_transfer import run
+        return run(args, icloud)
     if args.backend == "box":
         from box_transfer import run
         return run(args, box)

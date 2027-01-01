@@ -49,7 +49,7 @@
 - [x] [Microsoft OneDrive](https://rclone.org/onedrive/) — Resume a large upload and retrieve the completed file.
 - [x] [Dropbox](https://rclone.org/dropbox/) — Upload a file and retrieve a selected revision.
 - [x] [Box](https://rclone.org/box/) — Exchange files in a shared folder and test read-only access.
-- [ ] [iCloud Drive](https://support.apple.com/guide/icloud/icloud-drive-on-icloudcom-overview-mm19ef899373/icloud) — Exchange files through an Apple device's system file picker.
+- [x] [iCloud Drive](https://support.apple.com/guide/icloud/icloud-drive-on-icloudcom-overview-mm19ef899373/icloud) — Exchange files through an Apple device's system file picker.
 - [x] [MEGA](https://rclone.org/mega/) — Upload and retrieve files in a private folder.
 - [ ] [Proton Drive](https://rclone.org/protondrive/) — Evaluate client compatibility and verify a file round trip.
 - [ ] [pCloud](https://rclone.org/pcloud/) — Transfer files to and from a selected folder.
