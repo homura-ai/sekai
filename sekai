@@ -287,6 +287,16 @@ def main():
     receive.add_argument("file_id")
     receive.add_argument("--out", required=True, help="new destination file")
 
+    proton = backends.add_parser("protondrive", help="transfer Proton Drive files with rclone")
+    proton.add_argument("--remote", default="proton", help="rclone remote name (default: proton)")
+    actions = proton.add_subparsers(dest="action", required=True)
+    send = actions.add_parser("send", help="upload a new file")
+    send.add_argument("path", help="local file")
+    send.add_argument("remote_path", help="Drive path including filename")
+    receive = actions.add_parser("receive", help="download one file")
+    receive.add_argument("remote_path", help="Drive path including filename")
+    receive.add_argument("--out", required=True, help="new destination file")
+
     box = backends.add_parser("box", help="transfer files with Box")
     actions = box.add_subparsers(dest="action", required=True)
     send = actions.add_parser("send", help="create a file and print its Box ID")
@@ -420,6 +430,10 @@ def main():
     if args.backend == "piping":
         from piping_transfer import run
         return run(args, piping)
+
+    if args.backend == "protondrive":
+        from protondrive_transfer import run
+        return run(args, proton)
 
     if args.backend == "box":
         from box_transfer import run

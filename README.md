@@ -862,3 +862,27 @@ Use the printed item ID with `receive`, which requires a new output path.
 
 Run `python tests/onedrive.py` with rclone 1.76.1 on PATH to check interrupted
 upload, resume and retrieval with Sekai and rclone against a local fixture.
+
+## Proton Drive
+
+Install rclone (tested with 1.76.1). Run `rclone config` and create a
+`protondrive` remote named `proton`. Follow rclone's prompts for login and
+two-factor authentication. The [backend is in beta](https://rclone.org/protondrive/)
+and may be incompatible with some accounts. Check access with
+`rclone lsd proton:` before transferring files.
+
+```sh
+./sekai protondrive send photo.jpg "Trips/first day.jpg"
+./sekai protondrive receive "Trips/first day.jpg" --out saved.jpg
+```
+
+For another remote, put `--remote NAME` before the action. Both paths must
+name files. Send uses rclone's immutable mode to reject existing files.
+Receive stages the download beside the destination and creates a hard link
+once complete, so the destination filesystem must support hard links.
+
+Run `python tests/protondrive.py` for a stock rclone round trip with a local
+alias and a missing-credentials check with the Proton backend. To exercise
+Proton authentication, encryption and storage, run
+`SEKAI_TEST_PROTON_REMOTE=proton python tests/protondrive.py`. This leaves
+a unique `sekai-…` folder with a random test file in the account.
